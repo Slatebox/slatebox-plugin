@@ -20,4 +20,4 @@ Thanks for contributing! A few things that help this land quickly (CONTRIBUTING.
 - [ ] Skills name only tools the Slatebox MCP server offers, and keep front matter to `name` and `description`.
 - [ ] The README, `SUBMISSION.md` or the `[Unreleased]` section of `CHANGELOG.md` is updated if people will notice the change.
 - [ ] No keys, tokens, demo account details or personal data are included.
-- [ ] I have the right to submit this work under the MIT license (CONTRIBUTING.md, "Licensing of contributions").
+- [ ] Every commit is signed off (`git commit -s`) under the [Developer Certificate of Origin](https://developercertificate.org).

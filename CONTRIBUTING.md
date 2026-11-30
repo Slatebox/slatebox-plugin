@@ -92,6 +92,23 @@ When you change a skill:
 - Try it for real in Claude Code (`claude --plugin-dir ./plugin`) and say in the pull request what
   you asked and what happened.
 
+## Sign your commits
+
+Every commit in a pull request carries a `Signed-off-by` line with your name and the email of the
+commit's author. It says you agree to the [Developer Certificate of Origin](https://developercertificate.org)
+(DCO 1.1): that you wrote the change, or otherwise have the right to submit it under the project's
+license. Git adds the line for you:
+
+```sh
+git commit -s -m "fix: ..."
+git rebase --signoff main   # signs off commits you already made, then push with --force-with-lease
+```
+
+The `Sign-off (DCO)` check runs on each pull request. It is not a required check, but a maintainer
+will ask for the sign-off before landing a change. There is no separate agreement (CLA) to sign.
+Pull requests from Dependabot are exempt. This is the same rule as the
+[Slatebox app repository](https://github.com/Slatebox/slatebox/blob/main/CONTRIBUTING.md#sign-your-commits).
+
 ## Pull requests
 
 - Branch from the latest `main` and keep your branch rebased on it (no merge commits from `main`).
@@ -140,8 +157,8 @@ Everything in this repository is MIT ([LICENSE](LICENSE)). You contribute under 
 the same license the project uses ("inbound = outbound", as GitHub's Terms of Service, section
 D.6, also provide). You keep your copyright.
 
-**No CLA, and no DCO sign-off**, the same as the
-[Slatebox app](https://github.com/Slatebox/slatebox/blob/main/CONTRIBUTING.md#licensing-of-contributions):
-the license grant above already covers MIT contributions, and a missing sign-off is the most
-common reason a first contribution stalls. By opening a pull request you confirm that you have
-the right to submit the work under these terms.
+**DCO sign-off, no CLA.** Your `Signed-off-by` line ([Sign your commits](#sign-your-commits))
+certifies, under the Developer Certificate of Origin, that you have the right to submit the change
+under these terms, the same as in the
+[Slatebox app repository](https://github.com/Slatebox/slatebox/blob/main/CONTRIBUTING.md#licensing-of-contributions).
+There is no separate contributor license agreement.
