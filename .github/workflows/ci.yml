@@ -1,0 +1,65 @@
+# Checks for pull requests and for main. INFORMATIONAL: maintainers read the result before
+# landing a change (CONTRIBUTING.md, "How changes land"); nothing here is a required check.
+# Runs on pull_request (never pull_request_target), so code from forks runs with a
+# read-only token and no secrets.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  plugin:
+    name: Plugin checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Install Claude Code (for claude plugin validate; no sign-in needed)
+        run: npm install -g --ignore-scripts --no-audit --no-fund @anthropic-ai/claude-code
+      - name: Validate the marketplace
+        run: npm run validate:claude
+      - name: Validate the plugin
+        run: claude plugin validate ./plugin --strict
+      # --final also needs the demo video and demo slate, which only maintainers fill in.
+      - name: Build and check the OpenAI package
+        run: npm run build:openai
+
+  secrets:
+    name: Secret scan (gitleaks)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: gitleaks
+        run: |
+          docker run --rm -v "$PWD:/repo:ro" ghcr.io/gitleaks/gitleaks:v8.30.1 \
+            dir /repo --redact --no-banner --exit-code 1
+
+  workflows:
+    name: Workflow lint (actionlint)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - name: actionlint
+        run: docker run --rm -v "$PWD:/repo:ro" -w /repo rhysd/actionlint:1.7.7 -color

@@ -1,0 +1,12 @@
+# Code owners are asked to review pull requests that touch their paths.
+# Review is not a merge gate here: maintainers land changes themselves (CONTRIBUTING.md,
+# "How changes land"). This file says who looks.
+
+*                      @TimHeckel
+
+# Manifests, CI and repository policy.
+/.github/              @TimHeckel
+/plugin/.claude-plugin/ @TimHeckel
+/plugin/.mcp.json      @TimHeckel
+/openai/               @TimHeckel
+/SECURITY.md           @TimHeckel

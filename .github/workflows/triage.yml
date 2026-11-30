@@ -1,0 +1,43 @@
+# Labels pull requests by path and welcomes first-time contributors.
+#
+# pull_request_target runs in the context of this repository with a write token, so this
+# workflow NEVER checks out or runs code from the pull request: actions/labeler reads only
+# the list of changed files through the API and .github/labeler.yml from main, and
+# first-interaction only posts a comment.
+name: Triage
+
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize]
+  issues:
+    types: [opened]
+
+permissions: {}
+
+jobs:
+  label:
+    name: Label by path
+    if: github.event_name == 'pull_request_target'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/labeler@bf12e9b00b37c5c0ca2b87b79b2daf7891dbda13  # v7.0.0
+        with:
+          sync-labels: false
+
+  welcome:
+    name: Welcome first-time contributors
+    if: github.event.action == 'opened'
+    runs-on: ubuntu-24.04
+    permissions:
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/first-interaction@1c4688942c71f71d4f5502a26ea67c331730fa4d  # v3.1.0
+        with:
+          issue_message: |
+            Thanks for opening your first issue here! A maintainer will take a look, usually within a week. If this turns out to be about the Slatebox app or the MCP server's tools rather than the plugin, we'll move it to [Slatebox/slatebox](https://github.com/Slatebox/slatebox). Questions are also welcome at [support.slatebox.com](https://support.slatebox.com).
+          pr_message: |
+            Thanks for your first pull request to the Slatebox plugin! A maintainer will review it, usually within a week. CI runs the plugin checks; [CONTRIBUTING.md](https://github.com/Slatebox/slatebox-plugin/blob/main/CONTRIBUTING.md#how-changes-land) explains how changes land on `main`.

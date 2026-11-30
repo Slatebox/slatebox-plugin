@@ -1,5 +1,9 @@
 # Slatebox plugin
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![CI](https://github.com/Slatebox/slatebox-plugin/actions/workflows/ci.yml/badge.svg)](https://github.com/Slatebox/slatebox-plugin/actions/workflows/ci.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/Slatebox/slatebox-plugin/badge)](https://scorecard.dev/viewer/?uri=github.com/Slatebox/slatebox-plugin)
+
 Draw mind maps, flowcharts, project plans and smart boards on a [Slatebox](https://slatebox.com) slate from a chat, read slates back, turn them into presentations and invite the Slatebox agent to work on them. Every slate has a link your team can open and edit together, live.
 
 One plugin serves both Claude (Claude.ai, Claude Desktop, Cowork and Claude Code) and OpenAI (ChatGPT and Codex). It connects to the hosted Slatebox MCP server at `https://app.slatebox.com/mcp`. You sign in with your Slatebox account the first time a tool runs (OAuth); the plugin holds no keys.
@@ -59,7 +63,7 @@ From a local copy (for development):
 
 ```bash
 git clone https://github.com/Slatebox/slatebox-plugin
-claude --plugin-dir ./slatebox-plugin
+claude --plugin-dir ./slatebox-plugin/plugin
 ```
 
 #### Local stdio server instead of the hosted one
@@ -99,15 +103,16 @@ claude mcp add slatebox-local \
 ## Repository layout
 
 ```text
-plugin/.claude-plugin/plugin.json     Claude plugin manifest (shared name, version, description)
-.claude-plugin/marketplace.json  makes this repo a one-plugin Claude marketplace
-.mcp.json                        the hosted MCP server, for Claude
-plugin/skills/<name>/SKILL.md         the seven skills, shared by Claude and OpenAI
+.claude-plugin/marketplace.json     makes this repo a one-plugin Claude marketplace (source: ./plugin)
+plugin/.claude-plugin/plugin.json   Claude plugin manifest (shared name, version, description)
+plugin/.mcp.json                    the hosted MCP server, for Claude
+plugin/skills/<name>/SKILL.md       the seven skills, shared by Claude and OpenAI
 plugin/commands/*.md                the three slash commands (Claude only)
-assets/slatebox-icon-512.png     the icon
-openai/listing.json              OpenAI-only listing fields, auth and review test cases
-scripts/build-openai.mjs         builds and checks the OpenAI ZIP
-SUBMISSION.md                    exact field values for both directories
+plugin/assets/slatebox-icon-512.png the icon
+openai/listing.json                 OpenAI-only listing fields, auth and review test cases
+scripts/build-openai.mjs            builds and checks the OpenAI ZIP
+SUBMISSION.md                       exact field values for both directories
+CHANGELOG.md                        what changed in each version
 ```
 
 Skills are written once. Their front matter holds only `name` and `description`, the subset both platforms accept.
@@ -115,19 +120,30 @@ Skills are written once. Their front matter holds only `name` and `description`,
 ## Build and check
 
 ```bash
-npm install
-npm run validate:claude        # claude plugin validate . --strict
+npm ci
+npm run validate:claude        # claude plugin validate . --strict (the marketplace)
+claude plugin validate ./plugin --strict
 npm run build:openai           # writes dist/slatebox-<version>-openai.zip
 npm run build:openai:final     # also fails on anything that blocks submission
 ```
 
 The OpenAI ZIP uses the portable Agent Plugins layout: `plugin.json` (with OpenAI fields under `extensions["com.openai"]`), `mcp.json`, `skills/` and `assets/`. The build checks field lengths, the category, URLs, icon size, brand-colour contrast, test cases, listing-copy rules and the agent-plugins.org 1.0.0 JSON schemas.
 
-When you release, raise `version` in `plugin/.claude-plugin/plugin.json` (and `package.json`).
+Releases are tagged `vX.Y.Z`; the steps are in [CONTRIBUTING.md](CONTRIBUTING.md#releases) and the changes in [CHANGELOG.md](CHANGELOG.md).
+
+## Contributing
+
+Bug reports, fixes and new skills are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) covers the setup, the checks and how pull requests land. Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Security
+
+Please report security problems privately, through a [private report](https://github.com/Slatebox/slatebox-plugin/security/advisories/new). See [SECURITY.md](SECURITY.md).
 
 ## Support
 
-- Help and contact: [slatebox.com/contact](https://slatebox.com/contact/)
+- Questions and ideas: [Slatebox support](https://support.slatebox.com), our [GitHub Discussions](https://github.com/Slatebox/slatebox/discussions). See [SUPPORT.md](SUPPORT.md).
+- Plugin bugs: [issues here](https://github.com/Slatebox/slatebox-plugin/issues/new/choose). App or MCP server bugs: [Slatebox/slatebox](https://github.com/Slatebox/slatebox/issues/new/choose).
+- Private contact: [slatebox.com/contact](https://slatebox.com/contact/)
 - Docs: [docs.slatebox.com](https://docs.slatebox.com/developers/slateboxapi/mcp/)
 - Privacy: [slatebox.com/privacy](https://slatebox.com/privacy/) · Terms: [slatebox.com/terms](https://slatebox.com/terms/)
 

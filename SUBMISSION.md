@@ -13,19 +13,19 @@ Portal: https://claude.ai/directory/manage → **Submit new** → **Plugin bundl
 Before you start:
 - [ ] The repo is public: https://github.com/Slatebox/slatebox-plugin (done).
 - [ ] Your claude.ai account is connected to GitHub with push access to `Slatebox/slatebox-plugin`.
-- [ ] `claude plugin validate . --strict --profile directory` passes (it does at 0.1.0; the portal runs more checks).
+- [ ] `claude plugin validate ./plugin --strict --profile directory` passes (it does at 0.1.0; the portal runs more checks).
 - [ ] The "slatebox" MCP connector submission exists (done; in review).
 
 ### Source
 | Field | Value |
 |---|---|
 | Repository | `Slatebox/slatebox-plugin` |
-| Plugin path | *(leave empty: the plugin is at the repo root)* |
-| Branch or tag | *(leave empty: follows `main`)*, or `v0.1.0` to pin the first release |
+| Plugin path | `plugin` (the marketplace file at the repo root points there: `"source": "./plugin"`) |
+| Branch or tag | *(leave empty: follows `main`)*, or a release tag such as `v0.1.0` once it exists (see CONTRIBUTING.md, "Releases") |
 
 Then press **Validate**.
 
-### Listing details (read-only; comes from `.claude-plugin/plugin.json` and `README.md`)
+### Listing details (read-only; comes from `plugin/.claude-plugin/plugin.json` and `plugin/README.md`)
 | Field | Value in the repo |
 |---|---|
 | name | `slatebox` |
@@ -33,7 +33,7 @@ Then press **Validate**.
 | version | 0.1.0 |
 | description | Slatebox is an open source visual intelligence platform where you can invite any AI via MCP to collaborate with you and your team. Draw mind maps, flowcharts, project plans, smart boards and presentations as real notes and lines on a shared canvas. |
 | author | Slatebox LLC, https://slatebox.com |
-| icon | `./assets/slatebox-icon-512.png` (512×512 PNG) |
+| icon | `./assets/slatebox-icon-512.png`, relative to `plugin/` (512×512 PNG) |
 | documentationUrl | https://docs.slatebox.com/developers/slateboxapi/mcp/ |
 | supportUrl | https://slatebox.com/contact/ |
 | privacyPolicyUrl | https://slatebox.com/privacy/ |
@@ -81,7 +81,7 @@ Portal: https://platform.openai.com → **Plugins** → **Upload new or existing
 6. **The `exec` question**: guideline 6.2(b) forbids a generic executor that reaches operations not exposed as their own tools. Every client method is also its own typed tool, so `exec` reaches nothing extra; a reviewer may still question it. Fallback if held: serve the typed tools without `exec` and `describe` to the ChatGPT client.
 7. Run `npm run build:openai:final`. It fails until steps 2 and 3 are done.
 
-### Package (in the ZIP; from `openai/listing.json` and `.claude-plugin/plugin.json`)
+### Package (in the ZIP; from `openai/listing.json` and `plugin/.claude-plugin/plugin.json`)
 | Field | Value |
 |---|---|
 | name | `slatebox` |

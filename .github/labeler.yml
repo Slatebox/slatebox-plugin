@@ -1,0 +1,31 @@
+# Labels pull requests by the paths they touch (.github/workflows/triage.yml).
+"area: skills":
+  - changed-files:
+      - any-glob-to-any-file: plugin/skills/**
+"area: commands":
+  - changed-files:
+      - any-glob-to-any-file: plugin/commands/**
+"area: manifests":
+  - changed-files:
+      - any-glob-to-any-file:
+          - plugin/.claude-plugin/**
+          - plugin/.mcp.json
+          - .claude-plugin/**
+"area: openai":
+  - changed-files:
+      - any-glob-to-any-file:
+          - openai/**
+          - scripts/build-openai.mjs
+"area: docs":
+  - changed-files:
+      - any-glob-to-any-file:
+          - "*.md"
+          - plugin/README.md
+"area: ci":
+  - changed-files:
+      - any-glob-to-any-file: .github/**
+dependencies:
+  - changed-files:
+      - any-glob-to-any-file:
+          - package.json
+          - package-lock.json

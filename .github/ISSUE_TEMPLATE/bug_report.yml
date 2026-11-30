@@ -1,0 +1,75 @@
+name: Bug report
+description: A skill, command, install step or the OpenAI build isn't working the way it should.
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report this. If a Slatebox tool itself returns an error or sign-in fails, please report it in [Slatebox/slatebox](https://github.com/Slatebox/slatebox/issues/new/choose). Questions are best asked in [Q&A](https://github.com/Slatebox/slatebox/discussions/categories/q-a). A security problem goes through a [private report](https://github.com/Slatebox/slatebox-plugin/security/advisories/new), never a public issue.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you asked, what the assistant did, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Install the plugin with ...
+        2. Ask "Make a mind map of ..."
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where
+      options:
+        - Claude.ai or Claude Desktop
+        - Cowork
+        - Claude Code
+        - ChatGPT
+        - Codex
+        - Building or validating the plugin (npm run build:openai, claude plugin validate)
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: server
+    attributes:
+      label: MCP server
+      options:
+        - The hosted server (app.slatebox.com/mcp)
+        - The local slatebox-mcp package
+        - Not sure
+  - type: input
+    id: version
+    attributes:
+      label: Plugin version
+      description: From `plugin/.claude-plugin/plugin.json`, or `/plugin` in Claude Code.
+      placeholder: e.g. 0.1.0
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Skill or command
+      multiple: true
+      options:
+        - make-mind-map
+        - make-flowchart
+        - plan-project
+        - add-smart-board
+        - read-slate
+        - present-slate
+        - ask-slatebox-agent
+        - /slatebox:mindmap
+        - /slatebox:flowchart
+        - /slatebox:plan
+        - None or not sure
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or logs
+      description: Please remove keys, tokens and personal data first.
