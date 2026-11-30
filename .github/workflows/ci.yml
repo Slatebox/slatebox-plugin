@@ -32,8 +32,9 @@ jobs:
           cache: npm
       - name: Install
         run: npm ci --ignore-scripts --no-audit --no-fund
+      # Its install script fetches the native binary, so scripts stay on for this one package.
       - name: Install Claude Code (for claude plugin validate; no sign-in needed)
-        run: npm install -g --ignore-scripts --no-audit --no-fund @anthropic-ai/claude-code
+        run: npm install -g --no-audit --no-fund @anthropic-ai/claude-code
       - name: Validate the marketplace
         run: npm run validate:claude
       - name: Validate the plugin
