@@ -29,7 +29,8 @@ jobs:
 
   welcome:
     name: Welcome first-time contributors
-    if: github.event.action == 'opened'
+    # Not for bots (Dependabot opens pull requests too).
+    if: github.event.action == 'opened' && github.event.sender.type != 'Bot'
     runs-on: ubuntu-24.04
     permissions:
       issues: write
