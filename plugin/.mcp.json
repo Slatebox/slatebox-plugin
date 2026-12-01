@@ -2,7 +2,7 @@
   "mcpServers": {
     "slatebox": {
       "type": "http",
-      "url": "https://app.slatebox.com/mcp"
+      "url": "https://app.slatebox.com/mcp/apps"
     }
   }
 }

@@ -4,9 +4,9 @@
 [![CI](https://github.com/Slatebox/slatebox-plugin/actions/workflows/ci.yml/badge.svg)](https://github.com/Slatebox/slatebox-plugin/actions/workflows/ci.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/Slatebox/slatebox-plugin/badge)](https://scorecard.dev/viewer/?uri=github.com/Slatebox/slatebox-plugin)
 
-Draw mind maps, flowcharts, project plans and smart boards on a [Slatebox](https://slatebox.com) slate from a chat, read slates back, turn them into presentations and invite the Slatebox agent to work on them. Every slate has a link your team can open and edit together, live.
+[Slatebox](https://slatebox.com) is a free, open-source team canvas for people and agents. This plugin lets Claude, ChatGPT and Codex draw mind maps, flowcharts, project plans and smart boards on a slate from a chat, show slates in the conversation, read them back, turn them into presentations and ask the Slatebox agent to work on them. Every slate has a link your team can open and edit together, live.
 
-One plugin serves both Claude (Claude.ai, Claude Desktop, Cowork and Claude Code) and OpenAI (ChatGPT and Codex). It connects to the hosted Slatebox MCP server at `https://app.slatebox.com/mcp`. You sign in with your Slatebox account the first time a tool runs (OAuth); the plugin holds no keys.
+One plugin serves both Claude (Claude.ai, Claude Desktop, Cowork and Claude Code) and OpenAI (ChatGPT and Codex). It connects to the hosted Slatebox directory server at `https://app.slatebox.com/mcp/apps`: single-purpose slate tools, OAuth sign-in, and permissions limited to your slates (read, write, share and delete). You sign in with your Slatebox account the first time a tool runs (OAuth); the plugin holds no keys.
 
 ## What it adds
 
@@ -17,12 +17,12 @@ One plugin serves both Claude (Claude.ai, Claude Desktop, Cowork and Claude Code
 | `make-mind-map` | A mind map from a topic or a list of ideas | `import_mermaid` |
 | `make-flowchart` | Steps, a process or Mermaid code as an editable flowchart | `create_slate`, `import_mermaid` |
 | `plan-project` | A project plan as a Gantt chart with phases, dates and dependencies | `import_mermaid`, `export_mermaid` |
-| `add-smart-board` | A pipeline, hiring plan, launch plan or other board with lanes, cards and rules | `list_components`, `get_slate`, `edit_slate`, `check_board_move` |
-| `read-slate` | A summary, the open actions or the Mermaid text of a slate | `export_mermaid`, `get_slate`, `list_slates` |
+| `add-smart-board` | A retro, pipeline, hiring plan, launch plan or other board with lanes, cards and rules | `list_components`, `get_component`, `get_slate`, `edit_slate` |
+| `read-slate` | A summary, the open actions or the Mermaid text of a slate | `export_mermaid`, `get_slate`, `list_slates`, `list_comments` |
 | `present-slate` | A presentation of a slate, planned by Slatebox in a style (voyage, stage, editorial, neon, sketch, blueprint, journey, calm), with the link that plays it | `create_presentation`, `style_presentation`, `get_presentation` |
-| `ask-slatebox-agent` | The Slatebox agent invited onto a slate to do a task in the open | `ask_agent`, `list_agent_tasks` |
+| `ask-slatebox-agent` | The Slatebox agent asked to do a task on a slate in the open, with an `@Slatebox` comment on a note | `get_slate`, `add_comment`, `list_comments` |
 
-Each skill ends by showing the slate link.
+Each skill ends with the slate link; in hosts that show apps, the drawing skills also show the slate in the conversation (`show_slate`).
 
 **Commands** (Claude Code and Cowork):
 
@@ -30,7 +30,9 @@ Each skill ends by showing the slate link.
 - `/slatebox:flowchart <steps, a process or Mermaid>`
 - `/slatebox:plan <goal, length or deadline>`
 
-**MCP server**: `slatebox`, remote HTTP, `https://app.slatebox.com/mcp`.
+**MCP server**: `slatebox`, remote HTTP, `https://app.slatebox.com/mcp/apps`. Its 26 tools are listed in [`scripts/check-skill-tools.mjs`](scripts/check-skill-tools.mjs), which checks that every skill names only those tools.
+
+Developers who also want the scripting, agent-task and settings tools can add the full developer server, `https://app.slatebox.com/mcp`, as a custom connector instead (see the [docs](https://docs.slatebox.com/developers/slateboxapi/mcp/)). The skills work with either.
 
 You need a Slatebox account. Sign up at [app.slatebox.com](https://app.slatebox.com).
 
@@ -39,7 +41,7 @@ You need a Slatebox account. Sign up at [app.slatebox.com](https://app.slatebox.
 ### Claude (Claude.ai, Desktop, Cowork)
 
 - **From the directory**: open Claude's plugin directory, search for **Slatebox** and add it. *(Not yet submitted.)*
-- **The connector alone**: the Slatebox connector is submitted to the Claude Connectors Directory (in review). You can add it by hand under Settings, Connectors, Add custom connector, with the URL `https://app.slatebox.com/mcp`.
+- **The connector alone**: the Slatebox connector is submitted to the Claude Connectors Directory (in review). You can add it by hand under Settings, Connectors, Add custom connector, with the URL `https://app.slatebox.com/mcp/apps`.
 
 ### Claude Code
 
@@ -77,7 +79,7 @@ claude mcp add slatebox-local \
   -- npx -y slatebox-mcp
 ```
 
-`SLATEBOX_BASE_URL` is optional; set it to your own server's address for a self-hosted Slatebox. The skills work with either server, because both offer the same tool names. If you use the local server, you can disable the plugin's hosted `slatebox` server in `/mcp` so the tools are not listed twice.
+`SLATEBOX_BASE_URL` is optional; set it to your own server's address for a self-hosted Slatebox. The skills work with either server, because the local server offers the same tool names. If you use the local server, you can disable the plugin's hosted `slatebox` server in `/mcp` so the tools are not listed twice.
 
 ### Codex and ChatGPT
 
@@ -95,7 +97,7 @@ claude mcp add slatebox-local \
 
   ```toml
   [mcp_servers.slatebox]
-  url = "https://app.slatebox.com/mcp"
+  url = "https://app.slatebox.com/mcp/apps"
   ```
 
   then run `codex mcp login slatebox` to sign in.
@@ -111,6 +113,7 @@ plugin/commands/*.md                the three slash commands (Claude only)
 plugin/assets/slatebox-icon-512.png the icon
 openai/listing.json                 OpenAI-only listing fields, auth and review test cases
 scripts/build-openai.mjs            builds and checks the OpenAI ZIP
+scripts/check-skill-tools.mjs       checks that skills name only tools of /mcp/apps
 SUBMISSION.md                       exact field values for both directories
 CHANGELOG.md                        what changed in each version
 ```
@@ -121,13 +124,14 @@ Skills are written once. Their front matter holds only `name` and `description`,
 
 ```bash
 npm ci
+npm run check:tools            # skills name only tools of /mcp/apps
 npm run validate:claude        # claude plugin validate . --strict (the marketplace)
 claude plugin validate ./plugin --strict
 npm run build:openai           # writes dist/slatebox-<version>-openai.zip
 npm run build:openai:final     # also fails on anything that blocks submission
 ```
 
-The OpenAI ZIP uses the portable Agent Plugins layout: `plugin.json` (with OpenAI fields under `extensions["com.openai"]`), `mcp.json`, `skills/` and `assets/`. The build checks field lengths, the category, URLs, icon size, brand-colour contrast, test cases, listing-copy rules and the agent-plugins.org 1.0.0 JSON schemas.
+The OpenAI ZIP uses the portable Agent Plugins layout: `plugin.json` (with OpenAI fields under `extensions["com.openai"]`), `mcp.json`, `skills/` and `assets/`. The build checks field lengths, the category, URLs, icon size, brand-color contrast, test cases, listing-copy rules and the agent-plugins.org 1.0.0 JSON schemas.
 
 Releases are tagged `vX.Y.Z`; the steps are in [CONTRIBUTING.md](CONTRIBUTING.md#releases) and the changes in [CHANGELOG.md](CHANGELOG.md).
 
@@ -141,6 +145,7 @@ Please report security problems privately, through a [private report](https://gi
 
 ## Support
 
+- Support: [slatebox.com/support](https://slatebox.com/support/)
 - Questions and ideas: [Slatebox support](https://support.slatebox.com), our [GitHub Discussions](https://github.com/Slatebox/slatebox/discussions). See [SUPPORT.md](SUPPORT.md).
 - Plugin bugs: [issues here](https://github.com/Slatebox/slatebox-plugin/issues/new/choose). App or MCP server bugs: [Slatebox/slatebox](https://github.com/Slatebox/slatebox/issues/new/choose).
 - Private contact: [slatebox.com/contact](https://slatebox.com/contact/)

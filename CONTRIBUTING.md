@@ -50,7 +50,8 @@ unacceptable behavior through https://slatebox.com/contact/?topic=conduct.
 
 The MCP server itself (its tools and their behavior) is part of the Slatebox app, in
 [Slatebox/slatebox](https://github.com/Slatebox/slatebox) (`packages/slatebox-mcp` and the app's
-`/mcp` endpoint). A skill can only use tools the server already offers.
+`/mcp/apps` endpoint, `web/app/server/mcp/directory.mjs`). A skill can only use tools that
+endpoint already offers.
 
 ## Development setup
 
@@ -74,6 +75,7 @@ you changed should handle.
 Run these before you open a pull request:
 
 ```sh
+npm run check:tools                     # skills name only tools of https://app.slatebox.com/mcp/apps
 npm run validate:claude                 # claude plugin validate . --strict (the marketplace)
 claude plugin validate ./plugin --strict  # the plugin itself
 npm run build:openai                    # builds dist/slatebox-<version>-openai.zip and checks it
@@ -86,7 +88,8 @@ When you change a skill:
 
 - Keep the front matter to `name` and `description`. The description is what the assistant reads
   to decide when to use the skill: say plainly when it applies and when it does not.
-- Name only tools the Slatebox MCP server offers today, with their exact names.
+- Name only tools the Slatebox directory server (`https://app.slatebox.com/mcp/apps`) offers
+  today, with their exact names. `npm run check:tools` checks this.
 - End by showing the slate link, like the other skills.
 - Write in US English, and say "agent" rather than "AI" where it reads naturally.
 - Try it for real in Claude Code (`claude --plugin-dir ./plugin`) and say in the pull request what

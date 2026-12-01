@@ -35,6 +35,8 @@ jobs:
       # Its install script fetches the native binary, so scripts stay on for this one package.
       - name: Install Claude Code (for claude plugin validate; no sign-in needed)
         run: npm install -g --no-audit --no-fund @anthropic-ai/claude-code
+      - name: Skills name only directory tools (/mcp/apps)
+        run: npm run check:tools
       - name: Validate the marketplace
         run: npm run validate:claude
       - name: Validate the plugin

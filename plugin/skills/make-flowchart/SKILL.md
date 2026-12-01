@@ -36,4 +36,4 @@ flowchart TD
 
 ## Finish
 
-Say in one sentence what the flowchart shows (the start, the main decision, the end). End with the slate link from the result, for example `https://app.slatebox.com/canvas/<shareId>`.
+Say in one sentence what the flowchart shows (the start, the main decision, the end). In hosts that show apps, call `show_slate` with the `shareId` to show it in the conversation. End with the slate link from the result, for example `https://app.slatebox.com/canvas/<shareId>`.

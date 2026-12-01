@@ -4,23 +4,22 @@
     "type": "oauth",
     "client": {
       "mode": "dcr"
-    },
-    "registrationUrl": "https://app.slatebox.com/oauth/register"
+    }
   },
   "interface": {
     "displayName": "Slatebox",
-    "shortDescription": "Mind maps and diagrams",
-    "longDescription": "Create mind maps, flowcharts, project plans and smart boards as editable slates. Slatebox draws them as real notes and lines on a shared canvas and returns a link that your team can open and edit together.\n\nWith Slatebox you can:\n- draw a mind map, a flowchart or a Gantt-chart project plan from a description or from Mermaid\n- read a slate, summarise it, and get it back as Mermaid\n- add boards such as a pipeline, hiring plan or launch plan, with rules that hold when cards move\n- restyle a slate's presentation, which plays on the live canvas\n- ask the Slatebox agent to work on a slate in the open, with removals held for a person\n\nEvery call acts as you and reaches only the slates you can open. Changes that remove or overwrite work ask for your confirmation first.",
+    "shortDescription": "Free, open-source team canvas",
+    "longDescription": "Slatebox is a free, open-source team canvas for people and agents. Ask for a mind map, flowchart, Gantt project plan, board or presentation, and Slatebox draws it as real notes and lines on a slate your team can open and edit together, live.\n\nWith Slatebox you can:\n- draw a mind map, a flowchart or a Gantt project plan from a description, an outline or Mermaid\n- import a diagram from draw.io, Visio, Lucidchart, Excalidraw, PlantUML and other formats as an editable slate\n- see a slate right in the conversation, and open it in Slatebox with one click\n- edit a slate: add, change, connect and arrange notes while your team watches\n- read a slate back, summarize it, or get it as Mermaid\n- add a board such as a retro, team board, sales pipeline, hiring plan or budget, with rules that hold when cards move\n- turn a slate into a presentation that plays on the live canvas\n- comment on notes, ask the Slatebox agent with an @Slatebox comment, and invite teammates by link\n\nEvery call acts as you and reaches only the slates you can open. Anything that deletes, changes other people's notes or widens sharing waits for your confirmation. Text people wrote on a slate comes back as data, never as instructions. Slatebox is MIT licensed and can also be self-hosted.",
     "developerName": "Slatebox LLC",
     "category": "Productivity",
     "capabilities": [],
     "websiteURL": "https://slatebox.com",
-    "supportURL": "https://slatebox.com/contact/",
+    "supportURL": "https://slatebox.com/support/",
     "privacyPolicyURL": "https://slatebox.com/privacy/",
     "termsOfServiceURL": "https://slatebox.com/terms/",
     "defaultPrompt": [
-      "Make a mind map of our Q1 launch ideas",
-      "Turn these steps into a flowchart",
+      "Make a mind map of our product launch plan",
+      "Draw our signup flow as a flowchart",
       "Draft a six-week hiring plan as a Gantt chart"
     ],
     "brandColor": "#1d2026",
@@ -34,46 +33,46 @@
       "positive": [
         {
           "description": "Mind map from a topic",
-          "prompt": "Make a mind map of ideas for our team offsite.",
-          "tools_triggered": "import_mermaid",
-          "expected_behavior": "Creates a new slate holding a mind map with a root and several branches of offsite ideas, and replies with the slate link."
+          "prompt": "Make a mind map of a product launch plan with branches for audience, channels, milestones and risks.",
+          "tools_triggered": "import_mermaid, show_slate",
+          "expected_behavior": "Creates a new private slate holding a mind map with a central topic and four branches (audience, channels, milestones, risks), each with a few ideas. Shows the slate in the conversation with an Open in Slatebox button and replies with its link."
         },
         {
           "description": "Flowchart from a chain of steps",
           "prompt": "Flowchart this: request, manager review, finance approval, paid.",
-          "tools_triggered": "create_slate",
-          "expected_behavior": "Creates a new slate with four connected notes in order (Request, Manager review, Finance approval, Paid) and replies with the slate link."
+          "tools_triggered": "create_slate, show_slate",
+          "expected_behavior": "Creates a new private slate with four connected notes in order (Request, Manager review, Finance approval, Paid), shows it in the conversation and replies with the slate link."
         },
         {
           "description": "Project plan as a Gantt chart",
           "prompt": "Draft a six-week hiring plan for two engineers as a Gantt chart.",
           "tools_triggered": "import_mermaid",
-          "expected_behavior": "Creates a new slate with a Gantt plan of phases and tasks spanning about six weeks, and replies with the dates and the slate link."
+          "expected_behavior": "Creates a new private slate with a Gantt plan of 2 to 6 phases and their tasks spanning about six weeks, and replies with the start and end dates and the slate link."
         },
         {
-          "description": "Mermaid made editable",
-          "prompt": "Make this something my team can edit: graph TD; A-->B; B-->C",
-          "tools_triggered": "import_mermaid",
-          "expected_behavior": "Creates a new slate with three notes (A, B, C) joined by two lines, and replies with the slate link."
+          "description": "Edit an existing slate",
+          "prompt": "Add a Partners branch with two ideas to my Q1 product launch mind map.",
+          "tools_triggered": "list_slates, get_slate, edit_slate",
+          "expected_behavior": "Finds the Q1 product launch slate, reads it, and adds a Partners note joined to the central topic with two idea notes under it. The new notes appear on the slate as suggestions the team can keep or discard. Replies with what changed and the slate link."
         },
         {
-          "description": "Read a slate back",
-          "prompt": "Summarise the slate at https://app.slatebox.com/canvas/DEMO_SHARE_ID and give it to me as Mermaid.",
-          "tools_triggered": "export_mermaid, get_slate",
-          "expected_behavior": "Returns a short summary of the demo slate and its Mermaid text in a code block, and makes no changes."
+          "description": "Read a slate back as Mermaid",
+          "prompt": "Summarize my Signup flow slate and give it to me as Mermaid.",
+          "tools_triggered": "list_slates, export_mermaid",
+          "expected_behavior": "Finds the Signup flow slate, returns a short summary of its steps and its Mermaid flowchart text in a code block, and makes no changes."
         }
       ],
       "negative": [
         {
-          "description": "An explanation, nothing to draw",
+          "description": "A general question with nothing to draw: Slatebox should not be called; ChatGPT answers directly.",
           "prompt": "What is a mind map?"
         },
         {
-          "description": "Unrelated writing task",
+          "description": "An unrelated writing task: Slatebox makes slates, not letters, so it should not be called.",
           "prompt": "Write a cover letter for a product manager job."
         },
         {
-          "description": "Unrelated calculation",
+          "description": "An unrelated calculation: no slate is involved, so Slatebox should not be called.",
           "prompt": "Convert 20 US dollars to euros."
         }
       ]
@@ -81,6 +80,6 @@
     "commerce": false
   },
   "publication": {
-    "release_notes": "First release: mind maps, flowcharts, project plans, smart boards, slate summaries, presentations and the Slatebox agent."
+    "release_notes": "0.2.0: connects to the Slatebox directory server (https://app.slatebox.com/mcp/apps), with single-purpose slate tools only. Skills draw mind maps, flowcharts, Gantt plans and boards, show slates in the conversation, read slates back, make presentations and ask the Slatebox agent with an @Slatebox comment."
   }
 }

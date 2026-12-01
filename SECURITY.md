@@ -15,7 +15,7 @@ Say what you found, how to reproduce it, and what it lets someone do.
 ## Scope
 
 This repository covers the plugin: its skills, commands, manifests, the MCP server entry it
-installs (`https://app.slatebox.com/mcp`) and the OpenAI build script. A skill that leads an
+installs (`https://app.slatebox.com/mcp/apps`) and the OpenAI build script. A skill that leads an
 assistant to act beyond what the person asked, or to send slate content somewhere other than the
 declared server, is in scope.
 

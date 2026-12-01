@@ -1,9 +1,9 @@
 ---
 name: read-slate
-description: Read a Slatebox slate and summarise it, list its open actions, or give it back as Mermaid. Use when someone shares a Slatebox link or slate name and asks what it says, for a summary, for the decisions or action items on it, or for its Mermaid text.
+description: Read a Slatebox slate and summarize it, list its open actions, or give it back as Mermaid. Use when someone shares a Slatebox link or slate name and asks what it says, for a summary, for the decisions or action items on it, or for its Mermaid text.
 ---
 
-# Read and summarise a slate
+# Read and summarize a slate
 
 ## Steps
 
@@ -26,4 +26,4 @@ Do not change the slate while reading it.
 
 ## Finish
 
-End with the slate link, for example `https://app.slatebox.com/canvas/<shareId>`.
+If the person wants to see the slate, call `show_slate` with the `shareId` in hosts that show apps. End with the slate link, for example `https://app.slatebox.com/canvas/<shareId>`.

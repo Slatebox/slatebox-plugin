@@ -9,7 +9,7 @@ Slatebox draws a Mermaid mind map as real notes and lines on a slate that people
 
 ## Steps
 
-1. Work out the centre topic and the branches.
+1. Work out the central topic and the branches.
    - If the person gave ideas or notes, use their words. Group them into 3 to 7 main branches.
    - If they gave only a topic, draft the branches yourself: 3 to 7 main branches, 2 to 5 ideas under each.
    - Keep each note short: a few words, not sentences.
@@ -40,4 +40,4 @@ Slatebox draws a Mermaid mind map as real notes and lines on a slate that people
 
 ## Finish
 
-Tell the person what you drew in one or two sentences (the root and the main branches). End with the slate link from the result, for example `https://app.slatebox.com/canvas/<shareId>`, and say that anyone they share it with can edit the map live.
+Tell the person what you drew in one or two sentences (the root and the main branches). In hosts that show apps, call `show_slate` with the `shareId` to show it in the conversation. End with the slate link from the result, for example `https://app.slatebox.com/canvas/<shareId>`, and say that anyone they share it with can edit the map live.

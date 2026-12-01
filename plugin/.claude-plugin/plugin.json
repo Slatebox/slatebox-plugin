@@ -1,8 +1,8 @@
 {
   "name": "slatebox",
   "displayName": "Slatebox",
-  "version": "0.1.0",
-  "description": "Slatebox is an open source visual intelligence platform where you can invite any AI via MCP to collaborate with you and your team. Draw mind maps, flowcharts, project plans, smart boards and presentations as real notes and lines on a shared canvas.",
+  "version": "0.2.0",
+  "description": "Free, open-source team canvas for people and agents. Draw mind maps, flowcharts, Gantt project plans, boards and presentations as real notes and lines on a slate your team edits live, then read slates back, comment on them and ask the Slatebox agent to help.",
   "author": {
     "name": "Slatebox LLC",
     "url": "https://slatebox.com"
@@ -12,6 +12,8 @@
   "license": "MIT",
   "keywords": [
     "slatebox",
+    "team-canvas",
+    "open-source",
     "mind-map",
     "flowchart",
     "diagram",
@@ -21,11 +23,12 @@
     "whiteboard",
     "presentation",
     "collaboration",
+    "agents",
     "mcp"
   ],
   "icon": "./assets/slatebox-icon-512.png",
   "documentationUrl": "https://docs.slatebox.com/developers/slateboxapi/mcp/",
-  "supportUrl": "https://slatebox.com/contact/",
+  "supportUrl": "https://slatebox.com/support/",
   "privacyPolicyUrl": "https://slatebox.com/privacy/",
   "termsOfServiceUrl": "https://slatebox.com/terms/"
 }

@@ -39,6 +39,6 @@ Slatebox draws a Mermaid Gantt chart as a plan on a slate: each section becomes 
 
 ## Finish
 
-Give a short summary: the number of phases, the start and end dates, and the critical path in one line. End with the slate link from the result, for example `https://app.slatebox.com/canvas/<shareId>`. Mention that people can drag tasks on the slate to change dates.
+Give a short summary: the number of phases, the start and end dates, and the critical path in one line. In hosts that show apps, call `show_slate` with the `shareId` to show it in the conversation. End with the slate link from the result, for example `https://app.slatebox.com/canvas/<shareId>`. Mention that people can drag tasks on the slate to change dates.
 
 To read a plan back later, call `export_mermaid` with the slate's `shareId` and `format: "gantt"`.

@@ -1,14 +1,20 @@
 # Slatebox plugin
 
-Slatebox is an open source visual intelligence platform where you can invite any AI via MCP to collaborate with you and your team.
+Slatebox is a free, open-source team canvas for people and agents.
 
-This plugin gives Claude seven skills and three commands for drawing and reading slates with the hosted Slatebox MCP server at `https://app.slatebox.com/mcp`:
+This plugin gives Claude seven skills and three commands for drawing and reading slates with the hosted Slatebox directory server at `https://app.slatebox.com/mcp/apps`:
 
-- Skills: make a mind map, make a flowchart (from steps or Mermaid), plan a project as a Gantt chart, add a smart board, read and summarise a slate, present a slate, ask the Slatebox agent.
+- Skills: make a mind map, make a flowchart (from steps or Mermaid), plan a project as a Gantt chart, add a smart board, read and summarize a slate, present a slate, ask the Slatebox agent (with an `@Slatebox` comment).
 - Commands: `/slatebox:mindmap`, `/slatebox:flowchart`, `/slatebox:plan`.
 
-Sign in to Slatebox when Claude asks; every call acts as you and reaches only the slates you can open.
+Install it in Claude Code:
+
+```text
+/plugin install slatebox --marketplace Slatebox/slatebox-plugin
+```
+
+Sign in to Slatebox when Claude asks; every call acts as you and reaches only the slates you can open. Anything that deletes, changes other people's notes or widens sharing waits for your confirmation.
 
 - Docs: https://docs.slatebox.com/developers/slateboxapi/mcp/
-- Support: https://slatebox.com/contact/
+- Support: https://slatebox.com/support/
 - Privacy: https://slatebox.com/privacy/
