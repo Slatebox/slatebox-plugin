@@ -46,7 +46,7 @@
         {
           "description": "Project plan as a smart board",
           "prompt": "Draft a six-week hiring plan for two engineers.",
-          "tools_triggered": "list_components, get_component, edit_slate",
+          "tools_triggered": "list_components, get_component, create_slate, edit_slate",
           "expected_behavior": "Creates a new private slate holding a hiring plan smart board with lanes and cards: the two engineer hires and the steps to fill them over about six weeks. Replies with the board's lanes, the number of cards, the start and end dates and the slate link."
         },
         {
