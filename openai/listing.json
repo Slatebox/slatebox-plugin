@@ -20,7 +20,7 @@
     "defaultPrompt": [
       "Make a mind map of our product launch plan",
       "Draw our signup flow as a flowchart",
-      "Draft a six-week hiring plan as a Gantt chart"
+      "Draft a six-week hiring plan for two engineers"
     ],
     "brandColor": "#1d2026",
     "brandColorDark": "#fbcc88",
@@ -44,10 +44,10 @@
           "expected_behavior": "Creates a new private slate with four connected notes in order (Request, Manager review, Finance approval, Paid), shows it in the conversation and replies with the slate link."
         },
         {
-          "description": "Project plan as a Gantt chart",
-          "prompt": "Draft a six-week hiring plan for two engineers as a Gantt chart.",
-          "tools_triggered": "import_mermaid",
-          "expected_behavior": "Creates a new private slate with a Gantt plan of 2 to 6 phases and their tasks spanning about six weeks, and replies with the start and end dates and the slate link."
+          "description": "Project plan as a smart board",
+          "prompt": "Draft a six-week hiring plan for two engineers.",
+          "tools_triggered": "list_components, get_component, edit_slate",
+          "expected_behavior": "Creates a new private slate holding a hiring plan smart board with lanes and cards: the two engineer hires and the steps to fill them over about six weeks. Replies with the board's lanes, the number of cards, the start and end dates and the slate link."
         },
         {
           "description": "Edit an existing slate",

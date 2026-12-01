@@ -16,7 +16,7 @@ One plugin serves both Claude (Claude.ai, Claude Desktop, Cowork and Claude Code
 |---|---|---|
 | `make-mind-map` | A mind map from a topic or a list of ideas | `import_mermaid` |
 | `make-flowchart` | Steps, a process or Mermaid code as an editable flowchart | `create_slate`, `import_mermaid` |
-| `plan-project` | A project plan as a Gantt chart with phases, dates and dependencies | `import_mermaid`, `export_mermaid` |
+| `plan-project` | A project plan as a smart plan board (launch plan, customer go-live, hiring plan, roadmap) with tasks, dates and dependencies; a Gantt chart when no board fits or one is asked for | `list_components`, `get_component`, `create_slate`, `get_slate`, `edit_slate`, `import_mermaid`, `export_mermaid` |
 | `add-smart-board` | A retro, pipeline, hiring plan, launch plan or other board with lanes, cards and rules | `list_components`, `get_component`, `get_slate`, `edit_slate` |
 | `read-slate` | A summary, the open actions or the Mermaid text of a slate | `export_mermaid`, `get_slate`, `list_slates`, `list_comments` |
 | `present-slate` | A presentation of a slate, planned by Slatebox in a style (voyage, stage, editorial, neon, sketch, blueprint, journey, calm), with the link that plays it | `create_presentation`, `style_presentation`, `get_presentation` |

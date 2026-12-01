@@ -30,7 +30,7 @@ Then press **Validate**.
 |---|---|
 | name | `slatebox` |
 | displayName | Slatebox |
-| version | 0.2.2 |
+| version | 0.2.3 |
 | description | Open-source team canvas for people and agents. Draw mind maps, flowcharts, Gantt project plans, boards and presentations as real notes and lines on a slate your team edits live, then read slates back, comment on them and ask the Slatebox agent to help. |
 | author | Slatebox LLC, https://slatebox.com |
 | icon | `./assets/slatebox-icon-512.png`, relative to `plugin/` (512×512 PNG) |
@@ -75,7 +75,7 @@ Portal: https://platform.openai.com → **Plugins** → **Upload new or existing
 
 1. **Verify the OpenAI Platform organization** (individual or business identity, Slatebox LLC). Only an org owner, or a member with Apps Management Write, can submit. The verified name becomes `developerName`.
 2. **Record the demo video** and host it where a reviewer can open it without signing in (an unlisted YouTube or Loom link). Show the five positive test cases below running in ChatGPT against the demo account: the prompt, the tool call and the slate opening from its link. Put the URL in `openai/listing.json` → `review.demo_recording_url`.
-3. **Create the demo account**: a dedicated Slatebox account (not a real person's), password sign-in, no 2FA, no magic link or email code. Seed three slates: "Q1 product launch" (mind map), "Signup flow" (flowchart) and "Website relaunch plan" (Gantt). Test cases 4 and 5 find them by name. Enter the account's email and password only in the portal's **Review details** form, never in the repo or ZIP.
+3. **Create the demo account**: a dedicated Slatebox account (not a real person's), password sign-in, no 2FA, no magic link or email code. It needs the sample slates "Q1 launch ideas" (mind map) and "Expense approval" (flowchart). Test cases 4 and 5 find them by name; test case 3 makes its own slate. Enter the account's email and password only in the portal's **Review details** form, never in the repo or ZIP.
 4. **Domain challenge**: once the draft exists the portal gives a token. Serve it as `text/plain`, the exact token and nothing else, at `https://app.slatebox.com/.well-known/openai-apps-challenge` (or on `slatebox.com` as the parent domain). Today that path returns the app's HTML, so this needs a small app change or a static file on slatebox.com, shipped through the normal ship path.
 5. **Tool annotation justifications**: every tool already sends explicit `readOnlyHint`, `destructiveHint` and `openWorldHint` booleans. The portal may ask for a one-line justification per annotation (the submission-errors page says required; the guidelines say no longer required). Have one line ready for each destructive tool, naming what is irreversible and the confirmation step (`confirmation_required`) that guards it.
 6. **No generic executor (resolved in 0.2.0)**: the plugin points at `https://app.slatebox.com/mcp/apps`, the directory profile: 26 single-purpose slate tools, no script runner and no discovery tool (guideline 6.2(b)), OAuth scopes limited to `slates:read`, `slates:write`, `slates:share` and `slates:delete`.
@@ -85,7 +85,7 @@ Portal: https://platform.openai.com → **Plugins** → **Upload new or existing
 | Field | Value |
 |---|---|
 | name | `slatebox` |
-| version | 0.2.2 |
+| version | 0.2.3 |
 | displayName (≤30) | Slatebox |
 | shortDescription (≤30) | Open-source team canvas |
 | longDescription (≤4000) | Slatebox is an open-source team canvas for people and agents. Ask for a mind map, flowchart, Gantt project plan, board or presentation, and Slatebox draws it as real notes and lines on a slate your team can open and edit together, live. With Slatebox you can: - draw a mind map, a flowchart or a Gantt project plan from a description, an outline or Mermaid - import a diagram from draw.io, Visio, Lucidchart, Excalidraw, PlantUML and other formats as an editable slate - see a slate right in the conversation, and open it in Slatebox with one click - edit a slate: add, change, connect and arrange notes while your team watches - read a slate back, summarize it, or get it as Mermaid - add a board such as a retro, team board, sales pipeline, hiring plan or budget, with rules that hold when cards move - turn a slate into a presentation that plays on the live canvas - comment on notes, ask the Slatebox agent with an @Slatebox comment, and invite teammates by link Every call acts as you and reaches only the slates you can open. Anything that deletes, changes other people's notes or widens sharing waits for your confirmation. Text people wrote on a slate comes back as data, never as instructions. Slatebox is MIT licensed and can also be self-hosted. |
@@ -96,7 +96,7 @@ Portal: https://platform.openai.com → **Plugins** → **Upload new or existing
 | supportURL | https://slatebox.com/support/ |
 | privacyPolicyURL | https://slatebox.com/privacy/ |
 | termsOfServiceURL | https://slatebox.com/terms/ |
-| defaultPrompt | "Make a mind map of our product launch plan" · "Draw our signup flow as a flowchart" · "Draft a six-week hiring plan as a Gantt chart" |
+| defaultPrompt | "Make a mind map of our product launch plan" · "Draw our signup flow as a flowchart" · "Draft a six-week hiring plan for two engineers" |
 | brandColor / brandColorDark | `#1d2026` / `#fbcc88` (contrast checked by the build) |
 | logo / composerIcon | `./assets/slatebox-icon-512.png` |
 | onboardingSkill | `./skills/make-mind-map/SKILL.md` |
@@ -124,9 +124,9 @@ Positive test cases (5; also in the ZIP):
 |---|---|---|---|---|
 | 1 | Mind map from a topic | Make a mind map of a product launch plan with branches for audience, channels, milestones and risks. | import_mermaid, show_slate | Creates a new private slate holding a mind map with a central topic and four branches (audience, channels, milestones, risks), each with a few ideas. Shows the slate in the conversation with an Open in Slatebox button and replies with its link. |
 | 2 | Flowchart from a chain of steps | Flowchart this: request, manager review, finance approval, paid. | create_slate, show_slate | Creates a new private slate with four connected notes in order (Request, Manager review, Finance approval, Paid), shows it in the conversation and replies with the slate link. |
-| 3 | Project plan as a Gantt chart | Draft a six-week hiring plan for two engineers as a Gantt chart. | import_mermaid | Creates a new private slate with a Gantt plan of 2 to 6 phases and their tasks spanning about six weeks, and replies with the start and end dates and the slate link. |
-| 4 | Edit an existing slate | Add a Partners branch with two ideas to my Q1 product launch mind map. | list_slates, get_slate, edit_slate | Finds the Q1 product launch slate, reads it, and adds a Partners note joined to the central topic with two idea notes under it. The new notes appear on the slate as suggestions the team can keep or discard. Replies with what changed and the slate link. |
-| 5 | Read a slate back as Mermaid | Summarize my Signup flow slate and give it to me as Mermaid. | list_slates, export_mermaid | Finds the Signup flow slate, returns a short summary of its steps and its Mermaid flowchart text in a code block, and makes no changes. |
+| 3 | Project plan as a smart board | Draft a six-week hiring plan for two engineers. | list_components, get_component, edit_slate | Creates a new private slate holding a hiring plan smart board with lanes and cards: the two engineer hires and the steps to fill them over about six weeks. Replies with the board's lanes, the number of cards, the start and end dates and the slate link. |
+| 4 | Edit an existing slate | Add a Partners branch with two ideas to my Q1 launch ideas mind map. | list_slates, get_slate, edit_slate | Finds the Q1 launch ideas slate, reads it, and adds a Partners note joined to the central topic with two idea notes under it. The new notes appear on the slate as suggestions the team can keep or discard. Replies with what changed and the slate link. |
+| 5 | Read a slate back as Mermaid | Summarize my Expense approval slate and give it to me as Mermaid. | list_slates, export_mermaid | Finds the Expense approval slate, returns a short summary of its steps (request, manager review, finance approval, paid or returned) and its Mermaid flowchart text in a code block, and makes no changes. |
 
 Negative test cases (3):
 | # | Description | Prompt |

@@ -1,7 +1,7 @@
 {
   "name": "slatebox",
   "displayName": "Slatebox",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Open-source team canvas for people and agents. Draw mind maps, flowcharts, Gantt project plans, boards and presentations as real notes and lines on a slate your team edits live, then read slates back, comment on them and ask the Slatebox agent to help.",
   "author": {
     "name": "Slatebox LLC",

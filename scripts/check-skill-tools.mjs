@@ -33,7 +33,8 @@ export const DIRECTORY_PROMPTS = ["mind_map", "flowchart", "project_plan", "pres
 // back in its answer.
 const NOT_TOOLS = new Set([
   // edit_slate plan operations and workshop edits
-  "add_component", "workshop_edits", "add_card", "add_lane", "rename_lane", "rename_card", "move_card",
+  "add_component", "workshop_edits", "add_card", "add_lane", "rename_lane", "rename_card", "move_card", "remove_card",
+  "link_tasks", "set_launch_day",
   "add_nodes", "update_nodes", "delete_nodes", "connect_nodes", "arrange_nodes",
   // answers and error codes
   "confirmation_required", "slate_changed", "edit_refused", "move_refused",
