@@ -12,6 +12,6 @@
     "validate:claude": "claude plugin validate . --strict"
   },
   "devDependencies": {
-    "ajv": "8.17.1"
+    "ajv": "8.20.0"
   }
 }
