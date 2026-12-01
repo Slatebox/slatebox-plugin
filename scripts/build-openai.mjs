@@ -125,10 +125,10 @@ if (JSON.stringify(R).includes("DEMO_SHARE_ID")) warn("a test case still says DE
 if (!listing.publication?.release_notes) fail("publication.release_notes is required for MCP plugins");
 
 // Listing copy rules (plugin guidelines 1.3 and 6.1): do not advertise pricing, subscriptions, free
-// trials, discounts or promotions; no comparisons; no "MCP"/"Plugin" in the name. "Free" as a plain
-// fact about the product ("a free, open-source team canvas") is not a price offer and is allowed.
+// trials, discounts or promotions; no comparisons; no "MCP"/"Plugin" in the name. OpenAI's portal scan
+// flags any "free" as pricing language (2026-11-30), so the word is banned here too.
 const copy = [I.displayName, I.shortDescription, I.longDescription, plugin.description, ...prompts, listing.publication?.release_notes].join("\n");
-const banned = /\b(free trial|price|pricing|paid|subscription|subscribe|trial|discount|promo|cheap|\$\d|pro plan|miro|mural|lucid|figjam|canva|better than|alternative to|instead of)\b/i;
+const banned = /\b(free|free trial|price|pricing|paid|subscription|subscribe|trial|discount|promo|cheap|\$\d|pro plan|miro|mural|lucid|figjam|canva|better than|alternative to|instead of)\b/i;
 const hit = copy.match(banned);
 if (hit) fail(`listing copy contains "${hit[0]}" (no pricing, promotions or comparisons in OpenAI listing copy)`);
 if (/\b(mcp|plugin)\b/i.test(I.displayName)) fail('displayName must not include "MCP" or "Plugin"');
