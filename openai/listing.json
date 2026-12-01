@@ -51,15 +51,15 @@
         },
         {
           "description": "Edit an existing slate",
-          "prompt": "Add a Partners branch with two ideas to my Q1 product launch mind map.",
+          "prompt": "Add a Partners branch with two ideas to my Q1 launch ideas mind map.",
           "tools_triggered": "list_slates, get_slate, edit_slate",
-          "expected_behavior": "Finds the Q1 product launch slate, reads it, and adds a Partners note joined to the central topic with two idea notes under it. The new notes appear on the slate as suggestions the team can keep or discard. Replies with what changed and the slate link."
+          "expected_behavior": "Finds the Q1 launch ideas slate, reads it, and adds a Partners note joined to the central topic with two idea notes under it. The new notes appear on the slate as suggestions the team can keep or discard. Replies with what changed and the slate link."
         },
         {
           "description": "Read a slate back as Mermaid",
-          "prompt": "Summarize my Signup flow slate and give it to me as Mermaid.",
+          "prompt": "Summarize my Expense approval slate and give it to me as Mermaid.",
           "tools_triggered": "list_slates, export_mermaid",
-          "expected_behavior": "Finds the Signup flow slate, returns a short summary of its steps and its Mermaid flowchart text in a code block, and makes no changes."
+          "expected_behavior": "Finds the Expense approval slate, returns a short summary of its steps (request, manager review, finance approval, paid or returned) and its Mermaid flowchart text in a code block, and makes no changes."
         }
       ],
       "negative": [

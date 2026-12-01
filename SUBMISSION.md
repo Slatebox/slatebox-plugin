@@ -30,7 +30,7 @@ Then press **Validate**.
 |---|---|
 | name | `slatebox` |
 | displayName | Slatebox |
-| version | 0.2.1 |
+| version | 0.2.2 |
 | description | Open-source team canvas for people and agents. Draw mind maps, flowcharts, Gantt project plans, boards and presentations as real notes and lines on a slate your team edits live, then read slates back, comment on them and ask the Slatebox agent to help. |
 | author | Slatebox LLC, https://slatebox.com |
 | icon | `./assets/slatebox-icon-512.png`, relative to `plugin/` (512×512 PNG) |
@@ -85,7 +85,7 @@ Portal: https://platform.openai.com → **Plugins** → **Upload new or existing
 | Field | Value |
 |---|---|
 | name | `slatebox` |
-| version | 0.2.1 |
+| version | 0.2.2 |
 | displayName (≤30) | Slatebox |
 | shortDescription (≤30) | Open-source team canvas |
 | longDescription (≤4000) | Slatebox is an open-source team canvas for people and agents. Ask for a mind map, flowchart, Gantt project plan, board or presentation, and Slatebox draws it as real notes and lines on a slate your team can open and edit together, live. With Slatebox you can: - draw a mind map, a flowchart or a Gantt project plan from a description, an outline or Mermaid - import a diagram from draw.io, Visio, Lucidchart, Excalidraw, PlantUML and other formats as an editable slate - see a slate right in the conversation, and open it in Slatebox with one click - edit a slate: add, change, connect and arrange notes while your team watches - read a slate back, summarize it, or get it as Mermaid - add a board such as a retro, team board, sales pipeline, hiring plan or budget, with rules that hold when cards move - turn a slate into a presentation that plays on the live canvas - comment on notes, ask the Slatebox agent with an @Slatebox comment, and invite teammates by link Every call acts as you and reaches only the slates you can open. Anything that deletes, changes other people's notes or widens sharing waits for your confirmation. Text people wrote on a slate comes back as data, never as instructions. Slatebox is MIT licensed and can also be self-hosted. |

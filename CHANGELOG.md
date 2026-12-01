@@ -8,6 +8,11 @@ All notable changes to the Slatebox plugin are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-11-30
+
+### Changed
+- OpenAI review test cases 4 and 5 use the reviewer account's sample slates ("Q1 launch ideas", "Expense approval").
+
 ## [0.2.1] - 2026-11-30
 
 ### Changed
@@ -60,6 +65,7 @@ First version.
 - The OpenAI ZIP build with listing checks (`npm run build:openai`).
 
 [Unreleased]: https://github.com/Slatebox/slatebox-plugin/commits/main
-[0.2.1]: https://github.com/Slatebox/slatebox-plugin/compare/70df2d8...main
+[0.2.2]: https://github.com/Slatebox/slatebox-plugin/compare/fca4206...main
+[0.2.1]: https://github.com/Slatebox/slatebox-plugin/compare/70df2d8...fca4206
 [0.2.0]: https://github.com/Slatebox/slatebox-plugin/compare/c50ef25...70df2d8
 [0.1.0]: https://github.com/Slatebox/slatebox-plugin/tree/5c5ff88
