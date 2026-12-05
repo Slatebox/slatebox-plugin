@@ -4,6 +4,7 @@
 //   node scripts/build-openai.mjs            build dist/slatebox-<version>-openai.zip (warnings allowed)
 //   node scripts/build-openai.mjs --final    also fail on anything that blocks a directory submission
 //                                            (missing demo video, placeholder demo slate id)
+//   node scripts/build-openai.mjs --write-codex   also rewrite plugin/.codex-plugin/plugin.json
 //
 // Layout produced (OpenAI "portable" Agent Plugins format):
 //   plugin.json   root manifest, $schema agent-plugins.org 1.0.0, OpenAI fields in extensions["com.openai"]
@@ -188,6 +189,37 @@ const authMode = listing.mcpAuth?.client?.mode;
 if (listing.mcpAuth?.type !== "oauth" || !["dcr", "cimd", "provided"].includes(authMode)) fail("mcpAuth must be OAuth with client.mode dcr, cimd or provided");
 if (authMode !== "provided" && listing.mcpAuth.client.clientId) fail("a dcr/cimd client must not carry clientId");
 if (/secret/i.test(JSON.stringify(listing.mcpAuth))) fail("mcpAuth must not carry a secret");
+
+// ---- Codex compatibility manifest (plugin/.codex-plugin/plugin.json) ------------------------
+// Codex and Codex plugin catalogs (awesome-codex-plugins) read the plugin folder from GitHub. Its
+// manifest is generated from the same sources as the ZIP and committed; the build fails when the
+// committed file has drifted. `node scripts/build-openai.mjs --write-codex` rewrites it.
+const { onboardingSkill, ...codexInterface } = listing.interface;
+const codex = {
+  name: plugin.name,
+  version: plugin.version,
+  description: plugin.description,
+  author: plugin.author,
+  homepage: plugin.homepage,
+  repository: plugin.repository,
+  license: plugin.license,
+  keywords: plugin.keywords,
+  skills: "./skills/",
+  mcpServers: "./.mcp.json",
+  onboardingSkill,
+  // Codex lists capabilities for discovery (OpenAI's example: ["Read", "Write"]); the ChatGPT
+  // directory listing keeps its own value in openai/listing.json.
+  interface: { ...codexInterface, capabilities: ["Read", "Write"] },
+};
+const codexPath = path.join(root, "plugin", ".codex-plugin", "plugin.json");
+const codexText = JSON.stringify(codex, null, 2) + "\n";
+if (process.argv.includes("--write-codex")) {
+  fs.mkdirSync(path.dirname(codexPath), { recursive: true });
+  fs.writeFileSync(codexPath, codexText);
+  console.log("wrote plugin/.codex-plugin/plugin.json");
+} else if (!fs.existsSync(codexPath) || fs.readFileSync(codexPath, "utf8") !== codexText) {
+  fail("plugin/.codex-plugin/plugin.json is missing or out of date: run node scripts/build-openai.mjs --write-codex");
+}
 
 // ---- report, then write ------------------------------------------------------------------
 for (const w of warnings) console.warn(`warning: ${w}`);

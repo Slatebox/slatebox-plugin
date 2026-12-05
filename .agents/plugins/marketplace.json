@@ -1,0 +1,20 @@
+{
+  "name": "slatebox",
+  "interface": {
+    "displayName": "Slatebox"
+  },
+  "plugins": [
+    {
+      "name": "slatebox",
+      "source": {
+        "source": "local",
+        "path": "./plugin"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
