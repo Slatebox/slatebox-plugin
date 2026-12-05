@@ -206,7 +206,9 @@ const codex = {
   keywords: plugin.keywords,
   skills: "./skills/",
   mcpServers: "./.mcp.json",
-  onboardingSkill,
+  // Codex reads the onboarding skill only from extensions["com.openai"].onboardingSkill
+  // (codex-rs/core-plugins/src/manifest.rs); a top-level key is silently ignored.
+  ...(onboardingSkill ? { extensions: { "com.openai": { onboardingSkill } } } : {}),
   // Codex lists capabilities for discovery (OpenAI's example: ["Read", "Write"]); the ChatGPT
   // directory listing keeps its own value in openai/listing.json.
   interface: { ...codexInterface, capabilities: ["Read", "Write"] },

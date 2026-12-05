@@ -26,7 +26,11 @@
   ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
-  "onboardingSkill": "./skills/make-mind-map/SKILL.md",
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/make-mind-map/SKILL.md"
+    }
+  },
   "interface": {
     "displayName": "Slatebox",
     "shortDescription": "Open-source team canvas",
