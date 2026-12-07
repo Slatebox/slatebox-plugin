@@ -1,0 +1,65 @@
+{
+  "description": "Slatebox diagram round trip: the agent's mermaid diagrams on your slate, your edits back as a note. Runs only in a project you connected with /slatebox:connect.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/scripts/roundtrip.mjs",
+              "session-start",
+              "--harness",
+              "claude",
+              "--via",
+              "plugin",
+              "--slatebox-roundtrip"
+            ],
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/scripts/roundtrip.mjs",
+              "user-prompt-submit",
+              "--harness",
+              "claude",
+              "--via",
+              "plugin",
+              "--slatebox-roundtrip"
+            ],
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": [
+              "${CLAUDE_PLUGIN_ROOT}/scripts/roundtrip.mjs",
+              "stop",
+              "--harness",
+              "claude",
+              "--via",
+              "plugin",
+              "--slatebox-roundtrip"
+            ],
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

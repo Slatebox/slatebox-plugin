@@ -205,6 +205,9 @@ const codex = {
   license: plugin.license,
   keywords: plugin.keywords,
   skills: "./skills/",
+  // The diagram round trip (slatebox-mcp connect --plugin): Codex reads hooks/hooks.json by default,
+  // which is Claude Code's exec form; Codex takes one shell command per hook, so it gets its own file.
+  hooks: "./hooks/codex-hooks.json",
   mcpServers: "./.mcp.json",
   // Codex reads the onboarding skill only from extensions["com.openai"].onboardingSkill
   // (codex-rs/core-plugins/src/manifest.rs); a top-level key is silently ignored.
