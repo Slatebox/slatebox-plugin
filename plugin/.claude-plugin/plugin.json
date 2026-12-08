@@ -26,7 +26,7 @@
     "agents",
     "mcp"
   ],
-  "icon": "./assets/slatebox-icon-512.png",
+  "icon": "https://raw.githubusercontent.com/Slatebox/slatebox-plugin/546efc5e59cc5faca35676fd8dc2a4e34a47f32d/plugin/assets/slatebox-icon-512.png",
   "documentationUrl": "https://docs.slatebox.com/developers/slateboxapi/mcp/",
   "supportUrl": "https://slatebox.com/support/",
   "privacyPolicyUrl": "https://slatebox.com/privacy/",

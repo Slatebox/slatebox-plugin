@@ -10,7 +10,8 @@
 //   plugin.json   root manifest, $schema agent-plugins.org 1.0.0, OpenAI fields in extensions["com.openai"]
 //   mcp.json      the hosted server as streamable-http, OAuth (DCR) in extensions["com.openai"].auth
 //   skills/       copied unchanged from ./skills
-//   assets/       copied unchanged from ./assets
+//   assets/       copied unchanged from openai/assets (kept outside plugin/: the Claude directory
+//                 refuses images and fonts in plugin/)
 // Claude-only parts (commands/, .claude-plugin/, .mcp.json) are left out.
 
 import { execFileSync } from "node:child_process";
@@ -100,12 +101,14 @@ if (I.brandColor && contrast(I.brandColor, "#ffffff") < 2) fail("brandColor need
 if (I.brandColorDark && contrast(I.brandColorDark, "#212121") < 2) fail("brandColorDark needs >=2:1 contrast against #212121");
 for (const k of ["logo", "logoDark", "composerIcon", "composerIconDark", "onboardingSkill"]) {
   if (!I[k]) { if (k === "logo" || k === "composerIcon") fail(`${k} is required`); continue; }
+  // Paths are relative to the ZIP root. skills/ comes from plugin/, assets/ from openai/.
+  const src = I[k].startsWith("./assets/") ? "openai" : "plugin";
   if (!I[k].startsWith("./")) fail(`${k} must start with ./`);
-  else if (!fs.existsSync(path.join(root, "plugin", I[k]))) fail(`${k} points at a missing file: ${I[k]}`);
+  else if (!fs.existsSync(path.join(root, src, I[k]))) fail(`${k} points at a missing file: ${src}/${I[k].slice(2)}`);
 }
 for (const k of ["logo", "composerIcon"]) {
-  if (!I[k] || !fs.existsSync(path.join(root, "plugin", I[k]))) continue;
-  const buf = fs.readFileSync(path.join(root, "plugin", I[k]));
+  if (!I[k] || !fs.existsSync(path.join(root, "openai", I[k]))) continue;
+  const buf = fs.readFileSync(path.join(root, "openai", I[k]));
   if (buf.length > 5 * 1024 * 1024) fail(`${k} is over 5 MiB`);
   if (buf.subarray(1, 4).toString() === "PNG") {
     const w = buf.readUInt32BE(16), h = buf.readUInt32BE(20);
@@ -194,7 +197,12 @@ if (/secret/i.test(JSON.stringify(listing.mcpAuth))) fail("mcpAuth must not carr
 // Codex and Codex plugin catalogs (awesome-codex-plugins) read the plugin folder from GitHub. Its
 // manifest is generated from the same sources as the ZIP and committed; the build fails when the
 // committed file has drifted. `node scripts/build-openai.mjs --write-codex` rewrites it.
-const { onboardingSkill, ...codexInterface } = listing.interface;
+// Codex resolves interface.logo, logoDark, composerIcon and composerIconDark only as ./ paths inside
+// the plugin folder (codex-rs/core-plugins/src/manifest.rs, resolve_manifest_path: no URLs). The
+// Claude directory refuses images in plugin/, so the Codex manifest leaves the icon fields out and
+// Codex shows its default plugin icon; the ChatGPT/Codex directory listing takes its icon from the
+// ZIP, which carries openai/assets/.
+const { onboardingSkill, logo, logoDark, composerIcon, composerIconDark, ...codexInterface } = listing.interface;
 const codex = {
   name: plugin.name,
   version: plugin.version,
@@ -224,22 +232,25 @@ if (process.argv.includes("--write-codex")) {
 }
 
 // ---- plugin/ file types (Claude directory) ------------------------------------------------
-// The Claude plugin directory reads the plugin/ folder from GitHub and, for organizations that
-// are not verified, accepts only Markdown, text, JSON, YAML and PNG/JPEG/GIF/WebP/ICO files plus
-// usual repository files such as LICENSE. A dotfile with no extension (.env-style) is refused, so
-// a plugin/.codexignore once blocked a new version. Codex needs no ignore file: the ZIP above
-// copies only skills/ and assets/, and plugin/.codex-plugin/plugin.json names only ./skills/,
-// ./.mcp.json and ./assets/, so the Claude-only parts (commands/, .claude-plugin/) never reach it.
-const ALLOWED_EXT = /\.(md|markdown|txt|json|ya?ml|png|jpe?g|gif|webp|ico)$/i;
-const USUAL_FILES = new Set(["LICENSE", "LICENCE", "NOTICE", "AUTHORS", "CODEOWNERS", ".gitignore", ".gitattributes"]);
+// The Claude plugin directory reads the plugin/ folder from GitHub. For organizations that are not
+// verified it refuses a dotfile with no extension (a plugin/.codexignore once blocked a version) and
+// images and fonts the plugin does not need unless they match the live version (2026-12-08 refusal
+// of 0.2.3 for plugin/assets/slatebox-icon-512.png). So plugin/ holds only Markdown, text, JSON and
+// YAML plus LICENSE-style files: no images, no fonts, no .gitignore/.gitattributes. The icon lives
+// in openai/assets/ (copied into the ZIP); the Claude manifest's `icon` is an https URL.
+const ALLOWED_EXT = /\.(md|markdown|txt|json|ya?ml)$/i;
+const USUAL_FILES = new Set(["LICENSE", "LICENCE", "NOTICE", "AUTHORS", "CODEOWNERS"]);
 const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
   e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]);
 for (const file of walk(path.join(root, "plugin"))) {
   const rel = path.relative(root, file);
-  if (!ALLOWED_EXT.test(file) && !USUAL_FILES.has(path.basename(file))) {
-    fail(`${rel}: the Claude directory refuses this file type; keep plugin/ to Markdown, text, JSON, YAML and images`);
+  const base = path.basename(file);
+  if (base === ".DS_Store") continue; // local macOS litter, never committed (.gitignore)
+  if (!ALLOWED_EXT.test(base) && !USUAL_FILES.has(base)) {
+    fail(`${rel}: the Claude directory refuses this file; keep plugin/ to Markdown, text, JSON and YAML (no images, fonts or ignore files)`);
   }
 }
+if (claude.icon && !https(claude.icon)) fail("plugin/.claude-plugin/plugin.json icon must be an https URL (no image files in plugin/)");
 
 // ---- report, then write ------------------------------------------------------------------
 for (const w of warnings) console.warn(`warning: ${w}`);
@@ -255,7 +266,7 @@ fs.mkdirSync(stage, { recursive: true });
 fs.writeFileSync(path.join(stage, "plugin.json"), JSON.stringify(plugin, null, 2) + "\n");
 fs.writeFileSync(path.join(stage, "mcp.json"), JSON.stringify(mcp, null, 2) + "\n");
 fs.cpSync(path.join(root, "plugin", "skills"), path.join(stage, "skills"), { recursive: true });
-fs.cpSync(path.join(root, "plugin", "assets"), path.join(stage, "assets"), { recursive: true });
+fs.cpSync(path.join(root, "openai", "assets"), path.join(stage, "assets"), { recursive: true });
 
 const zipName = `${plugin.name}-${plugin.version}-openai.zip`;
 const zipPath = path.join(dist, zipName);

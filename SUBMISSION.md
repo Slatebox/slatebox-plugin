@@ -33,7 +33,7 @@ Then press **Validate**.
 | version | 0.2.3 |
 | description | Open-source team canvas for people and agents. Draw mind maps, flowcharts, Gantt project plans, boards and presentations as real notes and lines on a slate your team edits live, then read slates back, comment on them and ask the Slatebox agent to help. |
 | author | Slatebox LLC, https://slatebox.com |
-| icon | `./assets/slatebox-icon-512.png`, relative to `plugin/` (512×512 PNG) |
+| icon | https://raw.githubusercontent.com/Slatebox/slatebox-plugin/546efc5e59cc5faca35676fd8dc2a4e34a47f32d/plugin/assets/slatebox-icon-512.png (512×512 PNG, pinned to a commit; `plugin/` holds no images) |
 | documentationUrl | https://docs.slatebox.com/developers/slateboxapi/mcp/ |
 | supportUrl | https://slatebox.com/support/ |
 | privacyPolicyUrl | https://slatebox.com/privacy/ |
@@ -98,7 +98,7 @@ Portal: https://platform.openai.com → **Plugins** → **Upload new or existing
 | termsOfServiceURL | https://slatebox.com/terms/ |
 | defaultPrompt | "Make a mind map of our product launch plan" · "Draw our signup flow as a flowchart" · "Draft a six-week hiring plan for two engineers" |
 | brandColor / brandColorDark | `#1d2026` / `#fbcc88` (contrast checked by the build) |
-| logo / composerIcon | `./assets/slatebox-icon-512.png` |
+| logo / composerIcon | `./assets/slatebox-icon-512.png` in the ZIP, from `openai/assets/` (left out of `plugin/.codex-plugin/plugin.json`: Codex takes only paths inside `plugin/`) |
 | onboardingSkill | `./skills/make-mind-map/SKILL.md` |
 | Skills | the same 7 skills as the Claude plugin |
 | countries | not set (all) |
@@ -145,4 +145,4 @@ Then **Submit for review** and accept the attestations. After approval, the owne
 - OpenAI `review.test_cases.*.tools_triggered`: the docs name the field but give no type; the ZIP sends one string of comma-separated tool names.
 - OpenAI root `description` limit: 4000 in one page, 1,024 in another; ours is under 200 characters.
 - Claude: the plugin directory form has no documented "link to connector" field (see above).
-- Claude `icon`: no documented size rule; the 512×512 PNG matches the connector icon.
+- Claude `icon`: no documented size rule; the 512×512 PNG matches the connector icon. It is an https URL because the directory refuses images in `plugin/` for organizations that are not verified.

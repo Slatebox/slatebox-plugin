@@ -40,7 +40,7 @@ unacceptable behavior through https://slatebox.com/contact/?topic=conduct.
 
 | Path | What it is |
 | --- | --- |
-| [`plugin/`](plugin) | The Claude plugin: `.claude-plugin/plugin.json`, `.mcp.json`, `skills/`, `commands/`, `assets/` |
+| [`plugin/`](plugin) | The Claude plugin: `.claude-plugin/plugin.json`, `.mcp.json`, `skills/`, `commands/` (Markdown, JSON and YAML only: no images or fonts) |
 | [`plugin/skills/<name>/SKILL.md`](plugin/skills) | The skills, shared by Claude and OpenAI. Front matter holds only `name` and `description` |
 | [`plugin/commands/`](plugin/commands) | Slash commands (Claude Code and Cowork only) |
 | [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) | Makes this repository a one-plugin Claude marketplace |
