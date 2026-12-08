@@ -223,6 +223,24 @@ if (process.argv.includes("--write-codex")) {
   fail("plugin/.codex-plugin/plugin.json is missing or out of date: run node scripts/build-openai.mjs --write-codex");
 }
 
+// ---- plugin/ file types (Claude directory) ------------------------------------------------
+// The Claude plugin directory reads the plugin/ folder from GitHub and, for organizations that
+// are not verified, accepts only Markdown, text, JSON, YAML and PNG/JPEG/GIF/WebP/ICO files plus
+// usual repository files such as LICENSE. A dotfile with no extension (.env-style) is refused, so
+// a plugin/.codexignore once blocked a new version. Codex needs no ignore file: the ZIP above
+// copies only skills/ and assets/, and plugin/.codex-plugin/plugin.json names only ./skills/,
+// ./.mcp.json and ./assets/, so the Claude-only parts (commands/, .claude-plugin/) never reach it.
+const ALLOWED_EXT = /\.(md|markdown|txt|json|ya?ml|png|jpe?g|gif|webp|ico)$/i;
+const USUAL_FILES = new Set(["LICENSE", "LICENCE", "NOTICE", "AUTHORS", "CODEOWNERS", ".gitignore", ".gitattributes"]);
+const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+  e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)]);
+for (const file of walk(path.join(root, "plugin"))) {
+  const rel = path.relative(root, file);
+  if (!ALLOWED_EXT.test(file) && !USUAL_FILES.has(path.basename(file))) {
+    fail(`${rel}: the Claude directory refuses this file type; keep plugin/ to Markdown, text, JSON, YAML and images`);
+  }
+}
+
 // ---- report, then write ------------------------------------------------------------------
 for (const w of warnings) console.warn(`warning: ${w}`);
 if (errors.length) {
