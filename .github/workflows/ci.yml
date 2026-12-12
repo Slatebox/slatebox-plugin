@@ -37,6 +37,8 @@ jobs:
         run: npm install -g --no-audit --no-fund @anthropic-ai/claude-code
       - name: Skills name only directory tools (/mcp/apps)
         run: npm run check:tools
+      - name: Claude directory text policy (no commands, addresses or file names in plugin/)
+        run: npm run check:policy
       - name: Validate the marketplace
         run: npm run validate:claude
       - name: Validate the plugin

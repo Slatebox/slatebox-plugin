@@ -8,7 +8,7 @@ description: Read a Slatebox slate and summarize it, list its open actions, or g
 ## Steps
 
 1. Find the slate.
-   - From a link `https://app.slatebox.com/canvas/<shareId>`, take the `shareId`.
+   - From a slate link, take the `shareId`: the last part of the link.
    - From a name, call `list_slates` with `q` set to part of the name (add `scope: "team"` for team slates). If several match, ask which one.
 2. Read it.
    - For the structure, call `export_mermaid` with the `shareId`. A mind map comes back as `mindmap`, a plan as `gantt`, anything else as a flowchart. This is the shortest view of what is on the slate.
@@ -26,4 +26,4 @@ Do not change the slate while reading it.
 
 ## Finish
 
-If the person wants to see the slate, call `show_slate` with the `shareId` in hosts that show apps. End with the slate link, for example `https://app.slatebox.com/canvas/<shareId>`.
+If the person wants to see the slate, call `show_slate` with the `shareId` in hosts that show apps. End with the slate link from the tool result.

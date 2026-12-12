@@ -34,6 +34,9 @@ const listing = readJson("openai/listing.json");
 
 // ---- plugin.json --------------------------------------------------------------------------
 const PLUGIN_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json";
+// The repository link lives only in the ZIP manifest: the Claude directory reads plugin/ and
+// allows web addresses only in homepage/url-style link fields, so plugin/ manifests leave it out.
+const REPOSITORY = "https://github.com/Slatebox/slatebox-plugin";
 const MCP_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json";
 
 const plugin = {
@@ -43,7 +46,7 @@ const plugin = {
   description: claude.description,
   author: claude.author,
   homepage: claude.homepage,
-  repository: claude.repository,
+  repository: REPOSITORY,
   license: claude.license,
   keywords: claude.keywords.filter((k) => k !== "mcp"),
   extensions: {
@@ -203,17 +206,20 @@ if (/secret/i.test(JSON.stringify(listing.mcpAuth))) fail("mcpAuth must not carr
 // Codex shows its default plugin icon; the ChatGPT/Codex directory listing takes its icon from the
 // ZIP, which carries openai/assets/.
 const { onboardingSkill, logo, logoDark, composerIcon, composerIconDark, ...codexInterface } = listing.interface;
+// The Claude directory scans plugin/ (this file included) for web addresses outside link fields, and
+// "draw.io" reads as a bare domain. The ZIP listing copy is unchanged.
+codexInterface.longDescription = codexInterface.longDescription.replace("draw.io, ", "");
 const codex = {
   name: plugin.name,
   version: plugin.version,
   description: plugin.description,
   author: plugin.author,
   homepage: plugin.homepage,
-  repository: plugin.repository,
   license: plugin.license,
   keywords: plugin.keywords,
-  skills: "./skills/",
-  mcpServers: "./.mcp.json",
+  // No skills or mcpServers paths: Codex loads skills/ and the plugin's server config from their
+  // default places (codex-rs/core-plugins/src/loader.rs, DEFAULT_SKILLS_DIR_NAME and
+  // DEFAULT_MCP_CONFIG_FILE), and the Claude directory refuses manifests that name settings files.
   // Codex reads the onboarding skill only from extensions["com.openai"].onboardingSkill
   // (codex-rs/core-plugins/src/manifest.rs); a top-level key is silently ignored.
   ...(onboardingSkill ? { extensions: { "com.openai": { onboardingSkill } } } : {}),

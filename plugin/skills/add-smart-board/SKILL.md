@@ -10,7 +10,7 @@ A smart board is a board on a slate with lanes, cards and rules (for example "a 
 ## Steps
 
 1. Find the slate.
-   - If the person gave a slate link, its `shareId` is the part after `/canvas/`.
+   - If the person gave a slate link, its `shareId` is the last part of the link.
    - If not, make a slate first: call `create_slate` with `kind: "diagram"` and a one-line `brief` naming the board, for example `Hiring plan`. Use the `shareId` it returns.
 2. Pick the board. Call `list_components` with the `shareId`. It lists every board, what each is for, and whether it fits the slate. Choose the entry that matches the request (retro, team board, pros and cons, impact and effort, launch plan, hiring plan, sales pipeline, budget and others). If two fit, ask the person which one.
    - To see a board's lanes and rules before adding it, call `get_component` with its `id`.
@@ -25,4 +25,4 @@ A smart board is a board on a slate with lanes, cards and rules (for example "a 
 
 ## Finish
 
-Say which board you added, its lanes, and how many cards you put on it. In hosts that show apps, call `show_slate` with the `shareId` to show it in the conversation. End with the slate link, for example `https://app.slatebox.com/canvas/<shareId>`.
+Say which board you added, its lanes, and how many cards you put on it. In hosts that show apps, call `show_slate` with the `shareId` to show it in the conversation. End with the slate link from the tool result.

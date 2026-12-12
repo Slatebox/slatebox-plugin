@@ -9,7 +9,7 @@ A comment on a note that starts with `@Slatebox` asks the Slatebox agent to act 
 
 ## Steps
 
-1. Find the slate's `shareId` (the part after `/canvas/` in its link). From a name, call `list_slates` with `q` set to part of the name.
+1. Find the slate's `shareId` (the last part of its link). From a name, call `list_slates` with `q` set to part of the name.
 2. Pick the note the request is about. Call `get_slate` with the `shareId` (use `q` with `match: "contains"` to find a note by its words). Use the note the person named; if the request is about the whole slate, use its title or central note. Keep that note's `id`.
 3. Turn the request into one clear task of up to 500 characters, in plain words: "Group these notes by theme and give each group a title", "Add a risk note under each launch task".
 4. Call `add_comment` with:
@@ -24,4 +24,4 @@ A comment on a note that starts with `@Slatebox` asks the Slatebox agent to act 
 
 ## Finish
 
-Tell the person what you asked the agent to do, on which note, and that they can watch it work on the slate. End with the slate link, for example `https://app.slatebox.com/canvas/<shareId>`.
+Tell the person what you asked the agent to do, on which note, and that they can watch it work on the slate. End with the slate link from the tool result.

@@ -22,7 +22,7 @@ Slatebox has smart plan boards: a board on a slate whose tasks sit on real dates
      - `now-next-later`: a loose roadmap with no dates (now, next, later).
    - Use only an `id` that `list_components` returned, and only one whose `fits` is not false for the slate. If none fits, use the fallback.
    - Call `get_component` with the chosen `id` to read its lanes, rules and the edits it takes.
-3. Find the slate. If the person gave a slate link, its `shareId` is the part after `/canvas/`. If not, call `create_slate` with `kind: "diagram"` and a one-line `brief` naming the plan, for example `Hiring plan: two engineers`, and use the `shareId` it returns. Call `get_slate` with the `shareId` and keep its `revision`.
+3. Find the slate. If the person gave a slate link, its `shareId` is the last part of the link. If not, call `create_slate` with `kind: "diagram"` and a one-line `brief` naming the plan, for example `Hiring plan: two engineers`, and use the `shareId` it returns. Call `get_slate` with the `shareId` and keep its `revision`.
 4. Add the board. Call `edit_slate` with:
    - `shareId`;
    - `plan`: `{"message": "Add a hiring plan", "operations": [{"kind": "add_component", "component": "<id>", "topic": "<what the plan is for>", "expectedRevision": <the slate revision>}]}`;
@@ -68,4 +68,4 @@ To read a Gantt plan back later, call `export_mermaid` with the slate's `shareId
 
 ## Finish
 
-Give a short summary: which board you used (or that you drew a Gantt chart, and why), its lanes or phases, the number of tasks, the start and end dates, and the critical path in one line. In hosts that show apps, call `show_slate` with the `shareId` to show it in the conversation. End with the slate link, for example `https://app.slatebox.com/canvas/<shareId>`. Mention that people can drag tasks on the slate to change dates, and on a plan board the rules hold as they do.
+Give a short summary: which board you used (or that you drew a Gantt chart, and why), its lanes or phases, the number of tasks, the start and end dates, and the critical path in one line. In hosts that show apps, call `show_slate` with the `shareId` to show it in the conversation. End with the slate link from the tool result. Mention that people can drag tasks on the slate to change dates, and on a plan board the rules hold as they do.

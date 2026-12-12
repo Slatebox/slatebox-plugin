@@ -76,6 +76,7 @@ Run these before you open a pull request:
 
 ```sh
 npm run check:tools                     # skills name only tools of https://app.slatebox.com/mcp/apps
+npm run check:policy                    # the Claude directory's text policy for plugin/
 npm run validate:claude                 # claude plugin validate . --strict (the marketplace)
 claude plugin validate ./plugin --strict  # the plugin itself
 npm run build:openai                    # builds dist/slatebox-<version>-openai.zip and checks it
@@ -86,6 +87,12 @@ the demo slate id, which only maintainers can fill in), so it is not expected to
 
 When you change a skill:
 
+- Write skills and commands in plain words and tool names. The Claude directory refuses web
+  addresses, bare domains, install or shell commands, package manager names, variables such as
+  `$ARGUMENTS`, settings or agent file names, hook names and command-line options anywhere in
+  `plugin/` except `plugin/README.md`, the license and manifest link fields such as `homepage`.
+  Tell the agent to end with the link a tool returns instead of spelling out a link.
+  `npm run check:policy` enforces this.
 - Keep the front matter to `name` and `description`. The description is what the assistant reads
   to decide when to use the skill: say plainly when it applies and when it does not.
 - Name only tools the Slatebox directory server (`https://app.slatebox.com/mcp/apps`) offers

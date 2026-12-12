@@ -34,10 +34,10 @@ Slatebox draws a Mermaid mind map as real notes and lines on a slate that people
 3. Call `import_mermaid` with:
    - `mermaid`: the Mermaid text.
    - `name`: a short slate name, such as "Team offsite ideas".
-   - Leave out `shareId` to make a new slate. To add the map beside what an existing slate holds, pass that slate's `shareId` (the part after `/canvas/` in its link).
+   - Leave out `shareId` to make a new slate. To add the map beside what an existing slate holds, pass that slate's `shareId` (the last part of its link).
 4. If the call answers `400 mermaid_invalid`, fix the line it names and call again once. If it answers `422 mermaid_too_large`, split the map into two smaller maps.
 5. If the call answers `confirmation_required`, show the person the reasons. Repeat the call with `confirm` and the same `idempotencyKey` only if they agree.
 
 ## Finish
 
-Tell the person what you drew in one or two sentences (the root and the main branches). In hosts that show apps, call `show_slate` with the `shareId` to show it in the conversation. End with the slate link from the result, for example `https://app.slatebox.com/canvas/<shareId>`, and say that anyone they share it with can edit the map live.
+Tell the person what you drew in one or two sentences (the root and the main branches). In hosts that show apps, call `show_slate` with the `shareId` to show it in the conversation. End with the slate link from the tool result, and say that anyone they share it with can edit the map live.

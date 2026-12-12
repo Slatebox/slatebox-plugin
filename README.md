@@ -124,6 +124,7 @@ openai/listing.json                 OpenAI-only listing fields, auth and review 
 openai/assets/slatebox-icon-512.png the icon, for the OpenAI ZIP (plugin/ holds no images)
 scripts/build-openai.mjs            builds and checks the OpenAI ZIP
 scripts/check-skill-tools.mjs       checks that skills name only tools of /mcp/apps
+scripts/check-directory-policy.mjs  checks plugin/ against the Claude directory's text policy
 SUBMISSION.md                       exact field values for both directories
 CHANGELOG.md                        what changed in each version
 ```
@@ -135,6 +136,7 @@ Skills are written once. Their front matter holds only `name` and `description`,
 ```bash
 npm ci
 npm run check:tools            # skills name only tools of /mcp/apps
+npm run check:policy           # no commands, web addresses or file names in plugin/ text
 npm run validate:claude        # claude plugin validate . --strict (the marketplace)
 claude plugin validate ./plugin --strict
 npm run build:openai           # writes dist/slatebox-<version>-openai.zip
