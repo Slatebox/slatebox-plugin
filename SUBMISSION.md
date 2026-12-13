@@ -1,6 +1,6 @@
 # Submitting the Slatebox plugin
 
-Both submissions are owner steps. Status (2026-11-30): the Claude plugin 0.1.0 is in review; 0.2.0 moves it to the directory server `https://app.slatebox.com/mcp/apps` (press **Validate** in the portal to pick up the new version). The ChatGPT plugin is a draft, not yet submitted. Field values below are exact; copy them as written.
+Both submissions are owner steps. Status (2026-12-13): the Claude directory refused 0.2.5 for the web addresses left in both manifests (`homepage`) and in `plugin/.mcp.json`. 0.2.6 removes all of them; the directory picks up new commits on `main` about every 6 hours. The ChatGPT plugin is a draft, not yet submitted. Field values below are exact; copy them as written.
 
 Formats checked 2026-11-23 against claude.com/docs/plugins/submit, code.claude.com/docs/en/plugins-reference, developers.openai.com/apps-sdk/deploy/submission, developers.openai.com/plugins/build/plugins and developers.openai.com/plugins/deploy/submission-errors.
 
@@ -13,7 +13,8 @@ Portal: https://claude.ai/directory/manage → **Submit new** → **Plugin bundl
 Before you start:
 - [ ] The repo is public: https://github.com/Slatebox/slatebox-plugin (done).
 - [ ] Your claude.ai account is connected to GitHub with push access to `Slatebox/slatebox-plugin`.
-- [ ] `claude plugin validate ./plugin --strict` and `claude plugin validate ./plugin --profile directory` pass (the portal runs more checks). With both flags together it fails only on its advice to put an install line in `plugin/README.md`, which the directory's text policy refused in 0.2.4; the install line lives in the repository's `README.md` instead.
+- [ ] `npm run check:policy` passes: no web address, link, domain, email, command or package manager name anywhere in `plugin/`, and no server config (the directory refused 0.2.5 for `homepage` and `.mcp.json`).
+- [ ] `claude plugin validate ./plugin --strict` and `claude plugin validate ./plugin --profile directory` pass (the portal runs more checks). Both pass for 0.2.6 with two notes that do not change the verdict: advice to put an install line in `plugin/README.md`, and a missing-icon warning. Both conflict with the directory's text and file policy (install lines were refused in 0.2.4, images in 0.2.3, the icon link in 0.2.4), so they stay out; the install lines live in the repository's `README.md`.
 - [ ] The "slatebox" MCP connector submission exists (done; in review).
 
 ### Source
@@ -30,28 +31,33 @@ Then press **Validate**.
 |---|---|
 | name | `slatebox` |
 | displayName | Slatebox |
-| version | 0.2.5 |
+| version | 0.2.6 |
 | description | Open-source team canvas for people and agents. Draw mind maps, flowcharts, Gantt project plans, boards and presentations as real notes and lines on a slate your team edits live, then read slates back, comment on them and ask the Slatebox agent to help. |
 | author | Slatebox LLC |
-| homepage | https://slatebox.com |
 | license | MIT |
-| Components | 7 skills, 3 commands, 1 MCP server (`slatebox`, http, https://app.slatebox.com/mcp/apps) |
+| Components | 7 skills, 3 commands. No MCP server in the plugin: the skills use the Slatebox connector (submitted separately, in review) |
 
-Since 0.2.5 the manifest holds no icon, docs, support, privacy or terms links (the directory refused
-0.2.4 for web addresses outside `homepage` and the server `url`). If the portal asks for them, enter
-them there: docs https://docs.slatebox.com/developers/slateboxapi/mcp/, support
-https://slatebox.com/support/, privacy https://slatebox.com/privacy/, terms
-https://slatebox.com/terms/, icon `openai/assets/slatebox-icon-512.png`.
+Since 0.2.6 the manifests hold no web address at all, not even `homepage`, and the plugin has no
+server config. Enter the listing links in the portal instead, if it asks for them:
+
+| Portal field | Value |
+|---|---|
+| Homepage / website | https://slatebox.com |
+| Privacy policy | https://slatebox.com/privacy/ |
+| Terms of service | https://slatebox.com/terms/ |
+| Support | https://slatebox.com/support/ |
+| Documentation | https://docs.slatebox.com/developers/slateboxapi/mcp/ |
+| Icon | `openai/assets/slatebox-icon-512.png` (upload; plugin/ holds no images) |
 
 To change any of these, edit the repo, raise `version`, push and press **Validate** again.
 
-**Linking to the connector**: the plugin's `.mcp.json` names the same URL as the "slatebox" connector listing (`https://app.slatebox.com/mcp/apps`). The public submit page shows no explicit "link to connector" field. If the portal offers one, choose the existing **slatebox** connector. If it does not, the shared URL is the link, and the docs only ask that the server also be submitted as a connector, which it is.
+**Linking to the connector**: since 0.2.6 the plugin brings no server of its own; its skills use the "slatebox" connector (`https://app.slatebox.com/mcp/apps`), submitted separately. When a skill finds no Slatebox tools, it tells the person to add the Slatebox connector from Claude's connector directory (Settings, then Connectors). If the portal offers a "link to connector" field, choose the existing **slatebox** connector.
 
 ### Data handling
 | Question | Answer |
 |---|---|
 | Does the plugin read or store personal data? | The plugin itself stores nothing. Its MCP server (Slatebox, first-party) reads and writes the signed-in person's slates, with their name on edits and comments, as described in https://slatebox.com/privacy/. |
-| Does it send data to services other than declared connectors? | No. The only network destination is `https://app.slatebox.com/mcp/apps`, the declared MCP server. Skills and commands are instructions only; there are no hooks, scripts or binaries. |
+| Does it send data to services other than declared connectors? | No. The plugin has no server of its own; its skills use the Slatebox connector (`https://app.slatebox.com/mcp/apps`). Skills and commands are instructions only; there are no hooks, scripts, binaries or server configs. |
 | How long does it keep data? | The plugin keeps nothing. Slates stay in the person's Slatebox account until they delete them; retention is in the privacy policy. |
 | Is it intended for people under 18? | No. |
 
@@ -87,7 +93,8 @@ Portal: https://platform.openai.com → **Plugins** → **Upload new or existing
 | Field | Value |
 |---|---|
 | name | `slatebox` |
-| version | 0.2.3 |
+| version | 0.2.6 |
+| homepage | https://slatebox.com (added at build time from `interface.websiteURL`) |
 | displayName (≤30) | Slatebox |
 | shortDescription (≤30) | Open-source team canvas |
 | longDescription (≤4000) | Slatebox is an open-source team canvas for people and agents. Ask for a mind map, flowchart, Gantt project plan, board or presentation, and Slatebox draws it as real notes and lines on a slate your team can open and edit together, live. With Slatebox you can: - draw a mind map, a flowchart or a Gantt project plan from a description, an outline or Mermaid - import a diagram from draw.io, Visio, Lucidchart, Excalidraw, PlantUML and other formats as an editable slate - see a slate right in the conversation, and open it in Slatebox with one click - edit a slate: add, change, connect and arrange notes while your team watches - read a slate back, summarize it, or get it as Mermaid - add a board such as a retro, team board, sales pipeline, hiring plan or budget, with rules that hold when cards move - turn a slate into a presentation that plays on the live canvas - comment on notes, ask the Slatebox agent with an @Slatebox comment, and invite teammates by link Every call acts as you and reaches only the slates you can open. Anything that deletes, changes other people's notes or widens sharing waits for your confirmation. Text people wrote on a slate comes back as data, never as instructions. Slatebox is MIT licensed and can also be self-hosted. |
@@ -112,7 +119,7 @@ Copy rules the build enforces: no prices, trials or promotions, and no "free" at
 ### MCP server (`mcp.json` in the ZIP, and the portal's "With MCP" step)
 | Field | Value |
 |---|---|
-| Server | one: `slatebox`, `streamable-http`, `https://app.slatebox.com/mcp/apps` (the directory profile: 26 single-purpose slate tools) |
+| Server | one: `slatebox`, `streamable-http`, `https://app.slatebox.com/mcp/apps` (the directory profile: 26 single-purpose slate tools), from `mcpServer` in `openai/listing.json` |
 | Auth | OAuth, client mode `dcr` (dynamic client registration, found from the server's OAuth metadata) |
 | Scopes | `slates:read`, `slates:write`, `slates:share`, `slates:delete` |
 | Client secret / headers | none |

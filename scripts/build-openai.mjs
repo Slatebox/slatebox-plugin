@@ -8,11 +8,15 @@
 //
 // Layout produced (OpenAI "portable" Agent Plugins format):
 //   plugin.json   root manifest, $schema agent-plugins.org 1.0.0, OpenAI fields in extensions["com.openai"]
-//   mcp.json      the hosted server as streamable-http, OAuth (DCR) in extensions["com.openai"].auth
+//   mcp.json      the hosted server (openai/listing.json mcpServer) as streamable-http, OAuth (DCR)
+//                 in extensions["com.openai"].auth
 //   skills/       copied unchanged from ./skills
 //   assets/       copied unchanged from openai/assets (kept outside plugin/: the Claude directory
 //                 refuses images and fonts in plugin/)
-// Claude-only parts (commands/, .claude-plugin/, .mcp.json) are left out.
+// Claude-only parts (commands/, .claude-plugin/) are left out.
+// Since 0.2.6 plugin/ holds no web address at all (the Claude directory refused 0.2.5 for homepage in
+// both manifests and for plugin/.mcp.json), so the ZIP's homepage, repository and MCP server address
+// are added here at build time from this script and openai/listing.json.
 
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
@@ -29,13 +33,12 @@ const warn = (m) => (final ? errors : warnings).push(m);
 
 const readJson = (p) => JSON.parse(fs.readFileSync(path.join(root, p), "utf8"));
 const claude = readJson("plugin/.claude-plugin/plugin.json");
-const claudeMcp = readJson("plugin/.mcp.json");
 const listing = readJson("openai/listing.json");
 
 // ---- plugin.json --------------------------------------------------------------------------
 const PLUGIN_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json";
-// The repository link lives only in the ZIP manifest: the Claude directory reads plugin/ and
-// allows web addresses only in homepage/url-style link fields, so plugin/ manifests leave it out.
+// The homepage and repository links live only in the ZIP manifest: the Claude directory reads
+// plugin/ and refuses any web address there, so plugin/ manifests leave them out.
 const REPOSITORY = "https://github.com/Slatebox/slatebox-plugin";
 const MCP_SCHEMA = "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json";
 
@@ -45,7 +48,7 @@ const plugin = {
   version: claude.version,
   description: claude.description,
   author: claude.author,
-  homepage: claude.homepage,
+  homepage: listing.interface.websiteURL,
   repository: REPOSITORY,
   license: claude.license,
   keywords: claude.keywords.filter((k) => k !== "mcp"),
@@ -59,14 +62,15 @@ const plugin = {
 };
 
 // ---- mcp.json -----------------------------------------------------------------------------
-const servers = Object.entries(claudeMcp.mcpServers);
-if (servers.length !== 1) fail(`OpenAI allows exactly one MCP server per plugin; .mcp.json has ${servers.length}`);
-const [serverName, server] = servers[0];
-if (server.type !== "http" || !server.url) fail(".mcp.json server must be a remote http server with a url");
+// One remote server (OpenAI allows exactly one per plugin), from openai/listing.json: plugin/ holds no
+// server config since 0.2.6.
+const server = listing.mcpServer ?? {};
+if (!server.name || !/^[a-z0-9-]+$/.test(server.name)) fail("openai/listing.json mcpServer.name is required (lowercase letters, digits and -)");
+if (!/^https:\/\/[^\s@]+$/.test(server.url ?? "")) fail("openai/listing.json mcpServer.url must be an https URL");
 const mcp = {
   $schema: MCP_SCHEMA,
   mcpServers: {
-    [serverName]: {
+    [server.name]: {
       type: "streamable-http",
       url: server.url,
       extensions: { "com.openai": { auth: listing.mcpAuth } },
@@ -205,8 +209,8 @@ if (/secret/i.test(JSON.stringify(listing.mcpAuth))) fail("mcpAuth must not carr
 // Claude directory refuses images in plugin/, so the Codex manifest leaves the icon fields out and
 // Codex shows its default plugin icon; the ChatGPT/Codex directory listing takes its icon from the
 // ZIP, which carries openai/assets/.
-// The Claude directory also refuses web addresses in manifest fields other than homepage (2026-12-13
-// refusal of 0.2.4), so the Codex manifest leaves out the listing URLs too; the ZIP keeps them.
+// The Claude directory also refuses every web address in plugin/ (2026-12-13 refusals of 0.2.4 and
+// 0.2.5), so the Codex manifest leaves out homepage and the listing URLs; the ZIP keeps them.
 const {
   onboardingSkill, logo, logoDark, composerIcon, composerIconDark,
   websiteURL, supportURL, privacyPolicyURL, termsOfServiceURL,
@@ -220,12 +224,12 @@ const codex = {
   version: plugin.version,
   description: plugin.description,
   author: { name: plugin.author.name },
-  homepage: plugin.homepage,
   license: plugin.license,
   keywords: plugin.keywords,
-  // No skills or mcpServers paths: Codex loads skills/ and the plugin's server config from their
-  // default places (codex-rs/core-plugins/src/loader.rs, DEFAULT_SKILLS_DIR_NAME and
-  // DEFAULT_MCP_CONFIG_FILE), and the Claude directory refuses manifests that name settings files.
+  // No skills or mcpServers paths: Codex loads skills/ from its default place
+  // (codex-rs/core-plugins/src/loader.rs, DEFAULT_SKILLS_DIR_NAME). Since 0.2.6 the plugin folder has
+  // no server config, so Codex users add the Slatebox server themselves (repository README); the
+  // ChatGPT/Codex directory ZIP carries it.
   // Codex reads the onboarding skill only from extensions["com.openai"].onboardingSkill
   // (codex-rs/core-plugins/src/manifest.rs); a top-level key is silently ignored.
   ...(onboardingSkill ? { extensions: { "com.openai": { onboardingSkill } } } : {}),
@@ -249,7 +253,7 @@ if (process.argv.includes("--write-codex")) {
 // images and fonts the plugin does not need unless they match the live version (2026-12-08 refusal
 // of 0.2.3 for plugin/assets/slatebox-icon-512.png). So plugin/ holds only Markdown, text, JSON and
 // YAML plus LICENSE-style files: no images, no fonts, no .gitignore/.gitattributes. The icon lives
-// in openai/assets/ (copied into the ZIP); the Claude manifest's `icon` is an https URL.
+// in openai/assets/ (copied into the ZIP); the Claude manifest has no icon.
 const ALLOWED_EXT = /\.(md|markdown|txt|json|ya?ml)$/i;
 const USUAL_FILES = new Set(["LICENSE", "LICENCE", "NOTICE", "AUTHORS", "CODEOWNERS"]);
 const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
@@ -264,6 +268,9 @@ for (const file of walk(path.join(root, "plugin"))) {
 }
 // Since 0.2.5 the Claude manifest holds no icon: the directory read the pinned image link as a download.
 if (claude.icon) fail("plugin/.claude-plugin/plugin.json must not set icon (the Claude directory refuses download links)");
+// Since 0.2.6 no manifest holds a web address (homepage included), and plugin/ has no server config.
+for (const [k, v] of Object.entries(claude)) if (typeof v === "string" && /:\/\//.test(v)) fail(`plugin/.claude-plugin/plugin.json ${k} holds a web address (the Claude directory refuses any)`);
+for (const f of [".mcp.json", "mcp.json"]) if (fs.existsSync(path.join(root, "plugin", f))) fail(`plugin/${f} must not exist (the Claude directory refuses server addresses and commands; the ZIP takes the server from openai/listing.json)`);
 
 // ---- report, then write ------------------------------------------------------------------
 for (const w of warnings) console.warn(`warning: ${w}`);

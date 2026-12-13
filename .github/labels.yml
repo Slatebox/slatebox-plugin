@@ -34,7 +34,7 @@
   description: The slash commands in plugin/commands
 - name: "area: manifests"
   color: c5def5
-  description: plugin.json, .mcp.json and the marketplace file
+  description: The plugin.json manifests and the marketplace file
 - name: "area: openai"
   color: c5def5
   description: The ChatGPT and Codex package (openai/, scripts/build-openai.mjs)

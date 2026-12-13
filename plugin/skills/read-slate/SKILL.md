@@ -5,6 +5,8 @@ description: Read a Slatebox slate and summarize it, list its open actions, or g
 
 # Read and summarize a slate
 
+These steps use the tools of the Slatebox connector. If those tools are not available, do not try to work around it: tell the person, in plain words, to add the Slatebox connector from Claude's connector directory (Settings, then Connectors) and sign in with their Slatebox account, then ask again. In other apps, they add Slatebox from that app's own list of connectors.
+
 ## Steps
 
 1. Find the slate.

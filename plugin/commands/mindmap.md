@@ -6,3 +6,5 @@ argument-hint: <topic or list of ideas>
 Make a Slatebox mind map of the topic or ideas the person typed after the command.
 
 Follow the `make-mind-map` skill: draft the root and 3 to 7 branches (use the ideas above if there are any), write it as a Mermaid mindmap, call `import_mermaid` with a short slate name, and end with the slate link. If no topic was given, ask for one first.
+
+If the Slatebox tools are not available, tell the person to add the Slatebox connector from Claude's connector directory (Settings, then Connectors) and sign in, then run this again.

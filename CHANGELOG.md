@@ -8,6 +8,36 @@ All notable changes to the Slatebox plugin are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.2.6] - 2026-12-13
+
+The Claude directory refused 6ba9a91 (0.2.5) for "files with commands or web addresses":
+`plugin/.claude-plugin/plugin.json`, `plugin/.codex-plugin/plugin.json` and `plugin/.mcp.json`, the
+only files that still held a web address (`homepage` and the server `url`). Since 0.2.6 no file
+under `plugin/` holds a web address, link, domain, email, command or package manager name.
+
+### Changed
+- The plugin is now skills and commands only, and works with the Slatebox connector. Each skill
+  and command says to use the Slatebox tools, and when they are missing, to tell the person to add
+  the Slatebox connector from Claude's connector directory (Settings, then Connectors) and sign in.
+  `plugin/README.md` says the same.
+- The repository `README.md` gives the connector setup for Claude.ai, Desktop, Cowork, Claude Code
+  and Codex.
+- The OpenAI ZIP takes its MCP server from the new `mcpServer` field in `openai/listing.json`, and
+  its `homepage` from `interface.websiteURL`, at build time. The built ZIP is unchanged apart from
+  the version.
+- `scripts/check-directory-policy.mjs` has no exemptions: it scans every file under `plugin/`,
+  the license and manifests included, refuses any web address, any link field and any server
+  config file or field, and self-tests on a 0.2.5-shaped plugin. `--ref <rev>` scans a committed
+  version; `--ref 6ba9a91` flags exactly the three files the directory named.
+- `scripts/check-skill-tools.mjs` checks the server address in `openai/listing.json` and fails if
+  `plugin/` has a server config.
+
+### Removed
+- `plugin/.mcp.json`. A remote server needs its address and a local one needs a command, and the
+  directory refuses both.
+- `homepage` from both manifests. Enter the homepage, privacy, terms and support links in the
+  directory portal instead (SUBMISSION.md).
+
 ## [0.2.5] - 2026-12-13
 
 The Claude directory refused 8d10631 for web addresses and commands in

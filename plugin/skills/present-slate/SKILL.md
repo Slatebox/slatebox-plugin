@@ -5,6 +5,8 @@ description: Turn a Slatebox slate into a presentation that plays on the live ca
 
 # Turn a slate into a presentation
 
+These steps use the tools of the Slatebox connector. If those tools are not available, do not try to work around it: tell the person, in plain words, to add the Slatebox connector from Claude's connector directory (Settings, then Connectors) and sign in with their Slatebox account, then ask again. In other apps, they add Slatebox from that app's own list of connectors.
+
 A Slatebox presentation plays on the live canvas: the camera moves from note to note, each step with a layout (title, overview, dive, hero, compare, quote and others), a kicker and a caption. `create_presentation` builds one with the same planner as the Present button in Slatebox.
 
 ## Steps

@@ -1,5 +1,9 @@
 {
-  "_comment": "OpenAI-only metadata. scripts/build-openai.mjs merges this into the ZIP's plugin.json as extensions[\"com.openai\"]. Shared fields (name, version, description, author, license, keywords) come from .claude-plugin/plugin.json. Never put test credentials or reviewer instructions here: the portal's Review details form takes them.",
+  "_comment": "OpenAI-only metadata. scripts/build-openai.mjs merges this into the ZIP's plugin.json as extensions[\"com.openai\"]. Shared fields (name, version, description, author, license, keywords) come from plugin/.claude-plugin/plugin.json. Since 0.2.6 the Claude directory refuses any web address under plugin/, so the ZIP's homepage (interface.websiteURL) and its one MCP server (mcpServer, written to the ZIP's mcp.json) live here only. Never put test credentials or reviewer instructions here: the portal's Review details form takes them.",
+  "mcpServer": {
+    "name": "slatebox",
+    "url": "https://app.slatebox.com/mcp/apps"
+  },
   "mcpAuth": {
     "type": "oauth",
     "client": {

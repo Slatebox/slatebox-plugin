@@ -64,13 +64,13 @@ const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =
 for (const file of walk(path.join(root, "plugin", "skills")).filter((f) => f.endsWith(".md"))) scan(file, fs.readFileSync(file, "utf8"));
 for (const file of walk(path.join(root, "plugin", "commands")).filter((f) => f.endsWith(".md"))) scan(file, fs.readFileSync(file, "utf8"));
 
-// The plugin must point at the directory profile, on both platforms.
-const mcp = JSON.parse(fs.readFileSync(path.join(root, "plugin", ".mcp.json"), "utf8"));
-for (const [name, server] of Object.entries(mcp.mcpServers ?? {}))
-  if (server.url !== DIRECTORY_URL) errors.push(`plugin/.mcp.json: server ${name} points at ${server.url}, not ${DIRECTORY_URL}`);
+// The OpenAI ZIP must point at the directory profile. Since 0.2.6 plugin/ holds no server config: in
+// Claude the skills use the Slatebox connector, which serves this same profile.
+const listing = JSON.parse(fs.readFileSync(path.join(root, "openai", "listing.json"), "utf8"));
+if (listing.mcpServer?.url !== DIRECTORY_URL) errors.push(`openai/listing.json: mcpServer.url is ${listing.mcpServer?.url}, not ${DIRECTORY_URL}`);
+for (const f of [".mcp.json", "mcp.json"]) if (fs.existsSync(path.join(root, "plugin", f))) errors.push(`plugin/${f} must not exist (the Claude directory refuses it; the skills use the Slatebox connector)`);
 
 // OpenAI review test cases: every tool they name must exist.
-const listing = JSON.parse(fs.readFileSync(path.join(root, "openai", "listing.json"), "utf8"));
 for (const [i, t] of (listing.review?.test_cases?.positive ?? []).entries()) {
   const named = [].concat(t.tools_triggered ?? []).flatMap((s) => String(s).split(/[\s,]+/)).filter(Boolean);
   for (const n of named) if (!tools.has(n)) errors.push(`openai/listing.json: positive test ${i + 1} names ${n}, which is not a tool of ${DIRECTORY_URL}`);

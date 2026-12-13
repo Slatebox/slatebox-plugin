@@ -40,7 +40,7 @@ unacceptable behavior through https://slatebox.com/contact/?topic=conduct.
 
 | Path | What it is |
 | --- | --- |
-| [`plugin/`](plugin) | The Claude plugin: `.claude-plugin/plugin.json`, `.mcp.json`, `skills/`, `commands/` (Markdown, JSON and YAML only: no images or fonts) |
+| [`plugin/`](plugin) | The Claude plugin: `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `skills/`, `commands/` (Markdown, JSON and YAML only: no images or fonts, and no server config: the skills use the Slatebox connector) |
 | [`plugin/skills/<name>/SKILL.md`](plugin/skills) | The skills, shared by Claude and OpenAI. Front matter holds only `name` and `description` |
 | [`plugin/commands/`](plugin/commands) | Slash commands (Claude Code and Cowork only) |
 | [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) | Makes this repository a one-plugin Claude marketplace |
@@ -90,7 +90,9 @@ When you change a skill:
 - Write skills and commands in plain words and tool names. The Claude directory refuses web
   addresses, bare domains, install or shell commands, package manager names, variables such as
   `$ARGUMENTS`, settings or agent file names, hook names and command-line options anywhere in
-  `plugin/` except the license, the top-level `homepage` of each manifest and the server `url`.
+  `plugin/`, the license and both manifests included (0.2.5 was refused for `homepage` and the
+  server `url` alone). `plugin/` has no server config: links and the server address live in the
+  repository's `README.md` and `openai/listing.json`.
   `plugin/README.md` counts too (the directory reads `plugin/` as the plugin): keep it plain prose
   and put install steps and links in the repository's `README.md`.
   Tell the agent to end with the link a tool returns instead of spelling out a link.

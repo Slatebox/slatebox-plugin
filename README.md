@@ -6,7 +6,9 @@
 
 [Slatebox](https://slatebox.com) is a free, open-source team canvas for people and agents. This plugin lets Claude, ChatGPT and Codex draw mind maps, flowcharts, project plans and smart boards on a slate from a chat, show slates in the conversation, read them back, turn them into presentations and ask the Slatebox agent to work on them. Every slate has a link your team can open and edit together, live.
 
-One plugin serves both Claude (Claude.ai, Claude Desktop, Cowork and Claude Code) and OpenAI (ChatGPT and Codex). It connects to the hosted Slatebox directory server at `https://app.slatebox.com/mcp/apps`: single-purpose slate tools, OAuth sign-in, and permissions limited to your slates (read, write, share and delete). You sign in with your Slatebox account the first time a tool runs (OAuth); the plugin holds no keys.
+One plugin serves both Claude (Claude.ai, Claude Desktop, Cowork and Claude Code) and OpenAI (ChatGPT and Codex). The plugin holds skills and commands; the Slatebox tools come from the **Slatebox connector**, the hosted Slatebox directory server at `https://app.slatebox.com/mcp/apps`: single-purpose slate tools, OAuth sign-in, and permissions limited to your slates (read, write, share and delete). You sign in with your Slatebox account when you add the connector; the plugin holds no keys.
+
+Since 0.2.6 the `plugin/` folder holds no server config and no web address at all: the Claude plugin directory refuses both. So in Claude you add the Slatebox connector once (below), and the skills use it. If the connector is missing, the skills tell you how to add it instead of failing silently. The ChatGPT and Codex directory package still brings the server with it.
 
 ## What it adds
 
@@ -30,7 +32,7 @@ Each skill ends with the slate link; in hosts that show apps, the drawing skills
 - `/slatebox:flowchart <steps, a process or Mermaid>`
 - `/slatebox:plan <goal, length or deadline>`
 
-**MCP server**: `slatebox`, remote HTTP, `https://app.slatebox.com/mcp/apps`. Its 26 tools are listed in [`scripts/check-skill-tools.mjs`](scripts/check-skill-tools.mjs), which checks that every skill names only those tools.
+**Slatebox connector (MCP server)**: `slatebox`, remote HTTP, `https://app.slatebox.com/mcp/apps`. Not part of `plugin/`; add it as shown under Install. Its 26 tools are listed in [`scripts/check-skill-tools.mjs`](scripts/check-skill-tools.mjs), which checks that every skill names only those tools.
 
 Developers who also want the scripting, agent-task and settings tools can add the full developer server, `https://app.slatebox.com/mcp`, as a custom connector instead (see the [docs](https://docs.slatebox.com/developers/slateboxapi/mcp/)). The skills work with either.
 
@@ -38,12 +40,26 @@ You need a Slatebox account. Sign up at [app.slatebox.com](https://app.slatebox.
 
 ## Install
 
-### Claude (Claude.ai, Desktop, Cowork)
+### Step 1: add the Slatebox connector
 
-- **From the directory**: open Claude's plugin directory, search for **Slatebox** and add it. *(Not yet submitted.)*
-- **The connector alone**: the Slatebox connector is submitted to the Claude Connectors Directory (in review). You can add it by hand under Settings, Connectors, Add custom connector, with the URL `https://app.slatebox.com/mcp/apps`.
+The skills need the Slatebox tools, so add the connector first.
 
-### Claude Code
+- **Claude.ai, Desktop and Cowork**: open **Settings**, then **Connectors**, find **Slatebox** in the connector directory and connect it, then sign in with your Slatebox account. The connector is submitted to the Claude Connectors Directory (in review); until it is listed, choose **Add custom connector** and enter `https://app.slatebox.com/mcp/apps`.
+- **Claude Code**: if you sign in to Claude Code with your Claude.ai account, the connector you added on Claude.ai is already there. Otherwise add it by hand:
+
+  ```bash
+  claude mcp add --transport http slatebox https://app.slatebox.com/mcp/apps
+  ```
+
+  Then run `/mcp`, choose `slatebox` and sign in with your Slatebox account.
+
+### Step 2: add the plugin
+
+#### Claude (Claude.ai, Desktop, Cowork)
+
+- **From the directory**: open Claude's plugin directory, search for **Slatebox** and add it. *(In review.)*
+
+#### Claude Code
 
 From GitHub:
 
@@ -58,8 +74,6 @@ or, from a shell:
 claude plugin marketplace add Slatebox/slatebox-plugin
 claude plugin install slatebox@slatebox
 ```
-
-Run `/mcp`, choose `plugin:slatebox:slatebox` and sign in with your Slatebox account. If you already added the Slatebox connector on Claude.ai, Claude Code uses that connection and skips the plugin's copy of the same server.
 
 From a local copy (for development):
 
@@ -79,28 +93,25 @@ claude mcp add slatebox-local \
   -- npx -y slatebox-mcp
 ```
 
-`SLATEBOX_BASE_URL` is optional; set it to your own server's address for a self-hosted Slatebox. The skills work with either server, because the local server offers the same tool names. If you use the local server, you can disable the plugin's hosted `slatebox` server in `/mcp` so the tools are not listed twice.
+`SLATEBOX_BASE_URL` is optional; set it to your own server's address for a self-hosted Slatebox. The skills work with either server, because the local server offers the same tool names. If you use the local server, you can disconnect the hosted Slatebox connector in `/mcp` so the tools are not listed twice.
 
 ### Codex and ChatGPT
 
 - **From the directory**: open the plugin directory in ChatGPT or Codex, search for **Slatebox** and add it. *(Not yet submitted.)*
-- **Codex, from GitHub**: Codex reads this repo's marketplace file (`.agents/plugins/marketplace.json`) directly:
+- **Codex, from GitHub**: Codex reads this repo's marketplace file (`.agents/plugins/marketplace.json`) directly. The plugin folder brings the skills only, so also add the server (next item):
 
   ```bash
   codex plugin marketplace add Slatebox/slatebox-plugin
   codex plugin add slatebox@slatebox
-  codex mcp login slatebox
   ```
-
-  The last command signs you in to Slatebox. `codex mcp list` then shows `slatebox` as logged in.
-- **Codex, the server alone**: add the hosted server to `~/.codex/config.toml`:
+- **Codex, the server**: add the hosted server to `~/.codex/config.toml`:
 
   ```toml
   [mcp_servers.slatebox]
   url = "https://app.slatebox.com/mcp/apps"
   ```
 
-  then run `codex mcp login slatebox` to sign in.
+  then run `codex mcp login slatebox` to sign in. `codex mcp list` then shows `slatebox` as logged in.
 - **Codex, local stdio server**: with an API token (Profile, Developer access) or a self-hosted Slatebox:
 
   ```bash
@@ -117,10 +128,10 @@ claude mcp add slatebox-local \
 .agents/plugins/marketplace.json    the same one-plugin marketplace for Codex
 plugin/.claude-plugin/plugin.json   Claude plugin manifest (shared name, version, description)
 plugin/.codex-plugin/plugin.json    Codex plugin manifest, generated by scripts/build-openai.mjs --write-codex
-plugin/.mcp.json                    the hosted MCP server, for Claude and Codex
+                                    (plugin/ holds no server config and no web address: the Claude directory refuses both)
 plugin/skills/<name>/SKILL.md       the seven skills, shared by Claude and OpenAI
 plugin/commands/*.md                the three slash commands (Claude only)
-openai/listing.json                 OpenAI-only listing fields, auth and review test cases
+openai/listing.json                 OpenAI-only listing fields, the MCP server address, auth and review test cases
 openai/assets/slatebox-icon-512.png the icon, for the OpenAI ZIP (plugin/ holds no images)
 scripts/build-openai.mjs            builds and checks the OpenAI ZIP
 scripts/check-skill-tools.mjs       checks that skills name only tools of /mcp/apps
@@ -136,14 +147,15 @@ Skills are written once. Their front matter holds only `name` and `description`,
 ```bash
 npm ci
 npm run check:tools            # skills name only tools of /mcp/apps
-npm run check:policy           # no commands, web addresses or file names in plugin/ text
+npm run check:policy           # no commands, web addresses, server config or file names anywhere in plugin/
+node scripts/check-directory-policy.mjs --ref 6ba9a91   # shows what the directory refused in 0.2.5
 npm run validate:claude        # claude plugin validate . --strict (the marketplace)
 claude plugin validate ./plugin --strict
 npm run build:openai           # writes dist/slatebox-<version>-openai.zip
 npm run build:openai:final     # also fails on anything that blocks submission
 ```
 
-The OpenAI ZIP uses the portable Agent Plugins layout: `plugin.json` (with OpenAI fields under `extensions["com.openai"]`), `mcp.json`, `skills/` and `assets/` (from `openai/assets/`). The build checks field lengths, the category, URLs, icon size, brand-color contrast, test cases, listing-copy rules and the agent-plugins.org 1.0.0 JSON schemas.
+The OpenAI ZIP uses the portable Agent Plugins layout: `plugin.json` (with OpenAI fields under `extensions["com.openai"]`, and `homepage` and `repository` added at build time), `mcp.json` (built from `mcpServer` in `openai/listing.json`), `skills/` and `assets/` (from `openai/assets/`). The build checks field lengths, the category, URLs, icon size, brand-color contrast, test cases, listing-copy rules and the agent-plugins.org 1.0.0 JSON schemas.
 
 Releases are tagged `vX.Y.Z`; the steps are in [CONTRIBUTING.md](CONTRIBUTING.md#releases) and the changes in [CHANGELOG.md](CHANGELOG.md).
 

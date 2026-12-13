@@ -1,6 +1,6 @@
 {
   "name": "slatebox",
-  "description": "The Slatebox plugin: skills and commands for drawing and reading slates with the hosted Slatebox MCP server.",
+  "description": "The Slatebox plugin: skills and commands for drawing and reading slates with the Slatebox connector.",
   "owner": {
     "name": "Slatebox LLC",
     "url": "https://slatebox.com"

@@ -5,6 +5,8 @@ description: Draw a mind map on a new Slatebox slate from a topic, a list of ide
 
 # Make a mind map
 
+These steps use the tools of the Slatebox connector. If those tools are not available, do not try to work around it: tell the person, in plain words, to add the Slatebox connector from Claude's connector directory (Settings, then Connectors) and sign in with their Slatebox account, then ask again. In other apps, they add Slatebox from that app's own list of connectors.
+
 Slatebox draws a Mermaid mind map as real notes and lines on a slate that people can open and edit together.
 
 ## Steps

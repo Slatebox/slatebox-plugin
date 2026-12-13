@@ -9,7 +9,7 @@
   - changed-files:
       - any-glob-to-any-file:
           - plugin/.claude-plugin/**
-          - plugin/.mcp.json
+          - plugin/.codex-plugin/**
           - .claude-plugin/**
 "area: openai":
   - changed-files:

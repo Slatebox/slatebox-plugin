@@ -7,6 +7,6 @@
 # Manifests, CI and repository policy.
 /.github/              @TimHeckel
 /plugin/.claude-plugin/ @TimHeckel
-/plugin/.mcp.json      @TimHeckel
+/plugin/.codex-plugin/ @TimHeckel
 /openai/               @TimHeckel
 /SECURITY.md           @TimHeckel
