@@ -1,11 +1,10 @@
 {
   "name": "slatebox",
   "displayName": "Slatebox",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "description": "Open-source team canvas for people and agents. Draw mind maps, flowcharts, Gantt project plans, boards and presentations as real notes and lines on a slate your team edits live, then read slates back, comment on them and ask the Slatebox agent to help.",
   "author": {
-    "name": "Slatebox LLC",
-    "url": "https://slatebox.com"
+    "name": "Slatebox LLC"
   },
   "homepage": "https://slatebox.com",
   "license": "MIT",
@@ -24,10 +23,5 @@
     "collaboration",
     "agents",
     "mcp"
-  ],
-  "icon": "https://raw.githubusercontent.com/Slatebox/slatebox-plugin/546efc5e59cc5faca35676fd8dc2a4e34a47f32d/plugin/assets/slatebox-icon-512.png",
-  "documentationUrl": "https://docs.slatebox.com/developers/slateboxapi/mcp/",
-  "supportUrl": "https://slatebox.com/support/",
-  "privacyPolicyUrl": "https://slatebox.com/privacy/",
-  "termsOfServiceUrl": "https://slatebox.com/terms/"
+  ]
 }

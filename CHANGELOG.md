@@ -8,6 +8,30 @@ All notable changes to the Slatebox plugin are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.2.5] - 2026-12-13
+
+The Claude directory refused 8d10631 for web addresses and commands in
+`plugin/.claude-plugin/plugin.json`, `plugin/.codex-plugin/plugin.json`, `plugin/.mcp.json` and
+`plugin/README.md`. The directory reads `plugin/` as the plugin, so `plugin/README.md` is not the
+exempt top-level README.
+
+### Changed
+- `plugin/README.md` is plain prose: no web addresses, install steps, slash commands or file and
+  field names. Install steps, the docs links and the private security report link stay in the
+  repository's `README.md`.
+- `plugin/.claude-plugin/plugin.json` keeps only `name`, `displayName`, `version`, `description`,
+  `author.name`, `homepage`, `license` and `keywords`. Removed: `author.url`, `icon` (the pinned
+  image link read as a download), `documentationUrl`, `supportUrl`, `privacyPolicyUrl` and
+  `termsOfServiceUrl`.
+- `plugin/.codex-plugin/plugin.json` drops `author.url` and the interface listing URLs; the OpenAI
+  ZIP keeps them from `openai/listing.json`. `scripts/build-openai.mjs` generates it that way and
+  fails if the Claude manifest sets `icon`.
+- `plugin/.mcp.json` is unchanged: only the server `type` and its required `url`.
+- `scripts/check-directory-policy.mjs` scans `plugin/README.md` like every other file, allows a web
+  address only in the top-level `homepage` of each manifest and the server `url`, refuses any other
+  key in the server config, flags slash commands, and fails if any other text names the link
+  fields or the manifest and server config files.
+
 ## [0.2.4] - 2026-12-11
 
 The Claude directory refused fd3f9df: no commands or web addresses in the plugin's text outside

@@ -13,7 +13,7 @@ Portal: https://claude.ai/directory/manage → **Submit new** → **Plugin bundl
 Before you start:
 - [ ] The repo is public: https://github.com/Slatebox/slatebox-plugin (done).
 - [ ] Your claude.ai account is connected to GitHub with push access to `Slatebox/slatebox-plugin`.
-- [ ] `claude plugin validate ./plugin --strict --profile directory` passes (the portal runs more checks).
+- [ ] `claude plugin validate ./plugin --strict` and `claude plugin validate ./plugin --profile directory` pass (the portal runs more checks). With both flags together it fails only on its advice to put an install line in `plugin/README.md`, which the directory's text policy refused in 0.2.4; the install line lives in the repository's `README.md` instead.
 - [ ] The "slatebox" MCP connector submission exists (done; in review).
 
 ### Source
@@ -30,16 +30,18 @@ Then press **Validate**.
 |---|---|
 | name | `slatebox` |
 | displayName | Slatebox |
-| version | 0.2.3 |
+| version | 0.2.5 |
 | description | Open-source team canvas for people and agents. Draw mind maps, flowcharts, Gantt project plans, boards and presentations as real notes and lines on a slate your team edits live, then read slates back, comment on them and ask the Slatebox agent to help. |
-| author | Slatebox LLC, https://slatebox.com |
-| icon | https://raw.githubusercontent.com/Slatebox/slatebox-plugin/546efc5e59cc5faca35676fd8dc2a4e34a47f32d/plugin/assets/slatebox-icon-512.png (512×512 PNG, pinned to a commit; `plugin/` holds no images) |
-| documentationUrl | https://docs.slatebox.com/developers/slateboxapi/mcp/ |
-| supportUrl | https://slatebox.com/support/ |
-| privacyPolicyUrl | https://slatebox.com/privacy/ |
-| termsOfServiceUrl | https://slatebox.com/terms/ |
+| author | Slatebox LLC |
+| homepage | https://slatebox.com |
 | license | MIT |
 | Components | 7 skills, 3 commands, 1 MCP server (`slatebox`, http, https://app.slatebox.com/mcp/apps) |
+
+Since 0.2.5 the manifest holds no icon, docs, support, privacy or terms links (the directory refused
+0.2.4 for web addresses outside `homepage` and the server `url`). If the portal asks for them, enter
+them there: docs https://docs.slatebox.com/developers/slateboxapi/mcp/, support
+https://slatebox.com/support/, privacy https://slatebox.com/privacy/, terms
+https://slatebox.com/terms/, icon `openai/assets/slatebox-icon-512.png`.
 
 To change any of these, edit the repo, raise `version`, push and press **Validate** again.
 

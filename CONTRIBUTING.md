@@ -90,7 +90,9 @@ When you change a skill:
 - Write skills and commands in plain words and tool names. The Claude directory refuses web
   addresses, bare domains, install or shell commands, package manager names, variables such as
   `$ARGUMENTS`, settings or agent file names, hook names and command-line options anywhere in
-  `plugin/` except `plugin/README.md`, the license and manifest link fields such as `homepage`.
+  `plugin/` except the license, the top-level `homepage` of each manifest and the server `url`.
+  `plugin/README.md` counts too (the directory reads `plugin/` as the plugin): keep it plain prose
+  and put install steps and links in the repository's `README.md`.
   Tell the agent to end with the link a tool returns instead of spelling out a link.
   `npm run check:policy` enforces this.
 - Keep the front matter to `name` and `description`. The description is what the assistant reads

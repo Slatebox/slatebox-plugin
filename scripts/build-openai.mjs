@@ -205,7 +205,13 @@ if (/secret/i.test(JSON.stringify(listing.mcpAuth))) fail("mcpAuth must not carr
 // Claude directory refuses images in plugin/, so the Codex manifest leaves the icon fields out and
 // Codex shows its default plugin icon; the ChatGPT/Codex directory listing takes its icon from the
 // ZIP, which carries openai/assets/.
-const { onboardingSkill, logo, logoDark, composerIcon, composerIconDark, ...codexInterface } = listing.interface;
+// The Claude directory also refuses web addresses in manifest fields other than homepage (2026-12-13
+// refusal of 0.2.4), so the Codex manifest leaves out the listing URLs too; the ZIP keeps them.
+const {
+  onboardingSkill, logo, logoDark, composerIcon, composerIconDark,
+  websiteURL, supportURL, privacyPolicyURL, termsOfServiceURL,
+  ...codexInterface
+} = listing.interface;
 // The Claude directory scans plugin/ (this file included) for web addresses outside link fields, and
 // "draw.io" reads as a bare domain. The ZIP listing copy is unchanged.
 codexInterface.longDescription = codexInterface.longDescription.replace("draw.io, ", "");
@@ -213,7 +219,7 @@ const codex = {
   name: plugin.name,
   version: plugin.version,
   description: plugin.description,
-  author: plugin.author,
+  author: { name: plugin.author.name },
   homepage: plugin.homepage,
   license: plugin.license,
   keywords: plugin.keywords,
@@ -256,7 +262,8 @@ for (const file of walk(path.join(root, "plugin"))) {
     fail(`${rel}: the Claude directory refuses this file; keep plugin/ to Markdown, text, JSON and YAML (no images, fonts or ignore files)`);
   }
 }
-if (claude.icon && !https(claude.icon)) fail("plugin/.claude-plugin/plugin.json icon must be an https URL (no image files in plugin/)");
+// Since 0.2.5 the Claude manifest holds no icon: the directory read the pinned image link as a download.
+if (claude.icon) fail("plugin/.claude-plugin/plugin.json must not set icon (the Claude directory refuses download links)");
 
 // ---- report, then write ------------------------------------------------------------------
 for (const w of warnings) console.warn(`warning: ${w}`);
