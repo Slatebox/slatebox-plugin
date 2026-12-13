@@ -230,9 +230,10 @@ const codex = {
   // (codex-rs/core-plugins/src/loader.rs, DEFAULT_SKILLS_DIR_NAME). Since 0.2.6 the plugin folder has
   // no server config, so Codex users add the Slatebox server themselves (repository README); the
   // ChatGPT/Codex directory ZIP carries it.
-  // Codex reads the onboarding skill only from extensions["com.openai"].onboardingSkill
-  // (codex-rs/core-plugins/src/manifest.rs); a top-level key is silently ignored.
-  ...(onboardingSkill ? { extensions: { "com.openai": { onboardingSkill } } } : {}),
+  // No onboarding skill either: Codex reads it only from extensions["com.openai"].onboardingSkill as a
+  // ./skills/<name>/SKILL.md path, and both the reverse-domain key and the file path read as a domain
+  // or link to the Claude directory's word-matching scan (the 0.2.5 Codex manifest held both). The
+  // ZIP keeps onboardingSkill in its listing interface.
   // Codex lists capabilities for discovery (OpenAI's example: ["Read", "Write"]); the ChatGPT
   // directory listing keeps its own value in openai/listing.json.
   interface: { ...codexInterface, capabilities: ["Read", "Write"] },

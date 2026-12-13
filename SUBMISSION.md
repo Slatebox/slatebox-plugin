@@ -1,6 +1,6 @@
 # Submitting the Slatebox plugin
 
-Both submissions are owner steps. Status (2026-12-13): the Claude directory refused 0.2.5 for the web addresses left in both manifests (`homepage`) and in `plugin/.mcp.json`. 0.2.6 removes all of them; the directory picks up new commits on `main` about every 6 hours. The ChatGPT plugin is a draft, not yet submitted. Field values below are exact; copy them as written.
+Both submissions are owner steps. Status (2026-12-13): the Claude directory refused 0.2.5 for the web addresses left in both manifests (`homepage`) and in `plugin/.mcp.json`. 0.2.6 removed all of them, and 0.2.7 also drops the Codex onboarding entry (a reverse-domain key and a file path); the directory picks up new commits on `main` about every 6 hours. The ChatGPT plugin is a draft, not yet submitted. Field values below are exact; copy them as written.
 
 Formats checked 2026-11-23 against claude.com/docs/plugins/submit, code.claude.com/docs/en/plugins-reference, developers.openai.com/apps-sdk/deploy/submission, developers.openai.com/plugins/build/plugins and developers.openai.com/plugins/deploy/submission-errors.
 
@@ -14,7 +14,7 @@ Before you start:
 - [ ] The repo is public: https://github.com/Slatebox/slatebox-plugin (done).
 - [ ] Your claude.ai account is connected to GitHub with push access to `Slatebox/slatebox-plugin`.
 - [ ] `npm run check:policy` passes: no web address, link, domain, email, command or package manager name anywhere in `plugin/`, and no server config (the directory refused 0.2.5 for `homepage` and `.mcp.json`).
-- [ ] `claude plugin validate ./plugin --strict` and `claude plugin validate ./plugin --profile directory` pass (the portal runs more checks). Both pass for 0.2.6 with two notes that do not change the verdict: advice to put an install line in `plugin/README.md`, and a missing-icon warning. Both conflict with the directory's text and file policy (install lines were refused in 0.2.4, images in 0.2.3, the icon link in 0.2.4), so they stay out; the install lines live in the repository's `README.md`.
+- [ ] `claude plugin validate ./plugin --strict` and `claude plugin validate ./plugin --profile directory` pass (the portal runs more checks). Both pass for 0.2.7 with two notes that do not change the verdict: advice to put an install line in `plugin/README.md`, and a missing-icon warning. Both conflict with the directory's text and file policy (install lines were refused in 0.2.4, images in 0.2.3, the icon link in 0.2.4), so they stay out; the install lines live in the repository's `README.md`.
 - [ ] The "slatebox" MCP connector submission exists (done; in review).
 
 ### Source
@@ -31,7 +31,7 @@ Then press **Validate**.
 |---|---|
 | name | `slatebox` |
 | displayName | Slatebox |
-| version | 0.2.6 |
+| version | 0.2.7 |
 | description | Open-source team canvas for people and agents. Draw mind maps, flowcharts, Gantt project plans, boards and presentations as real notes and lines on a slate your team edits live, then read slates back, comment on them and ask the Slatebox agent to help. |
 | author | Slatebox LLC |
 | license | MIT |
@@ -93,7 +93,7 @@ Portal: https://platform.openai.com → **Plugins** → **Upload new or existing
 | Field | Value |
 |---|---|
 | name | `slatebox` |
-| version | 0.2.6 |
+| version | 0.2.7 |
 | homepage | https://slatebox.com (added at build time from `interface.websiteURL`) |
 | displayName (≤30) | Slatebox |
 | shortDescription (≤30) | Open-source team canvas |

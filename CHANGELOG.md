@@ -8,6 +8,19 @@ All notable changes to the Slatebox plugin are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.2.7] - 2026-12-13
+
+### Removed
+- The `extensions` block from `plugin/.codex-plugin/plugin.json`. It held the key `com.openai` and
+  the onboarding skill's file path, and a word-matching scan can read either as a domain or a link
+  (the 0.2.5 Codex manifest held both, next to `homepage`). Codex installs from GitHub now open
+  without an onboarding skill; the OpenAI ZIP keeps `onboardingSkill` in its listing.
+
+### Changed
+- `scripts/check-directory-policy.mjs` also flags reverse-domain names (such as `com.openai`) and
+  file paths or file names (such as `./skills/...` or `SKILL.md`) anywhere under `plugin/`, keys
+  included.
+
 ## [0.2.6] - 2026-12-13
 
 The Claude directory refused 6ba9a91 (0.2.5) for "files with commands or web addresses":

@@ -42,6 +42,8 @@ const RULES = [
   ["web address", /\bwww\.[a-z0-9-]+/gi],
   ["email address", /[\w.+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+/gi],
   ["bare domain", /\b[a-z0-9][a-z0-9-]*(?:\.[a-z0-9-]+)*\.(?:com|io|org|net|dev|app|ai|co|us|me|team|so|sh|xyz|gg|edu|gov|cloud|site|page|link|ly|to|tv)\b(?![\w-])/gi],
+  ["reverse-domain name", /\b(?:com|org|net|io|dev|ai|app)\.[a-z][a-z0-9-]+\b/gi],
+  ["file path or file name", /(?:^|[\s`'"(\[])\.{1,2}\/[\w.-]|\b[\w-]+\.(?:md|markdown|json|ya?ml|txt|png|jpe?g|svg|gif|webp|zip|tgz|js|mjs|cjs|ts|sh|ps1|py|exe|dmg|pkg)\b/gim],
   ["path-like address", /(?:^|[\s`'"(])\/[a-z][\w-]*\//gim],
   ["package manager or download command", /\b(?:npm|npx|pnpm|yarn|pip3?|pipx|brew|curl|wget|apt-get|apt|uvx|bunx|homebrew|winget|choco|cargo install|go install|gem install|git clone|sudo|chmod|docker run)\b/gi],
   ["slash command", /(?:^|[\s`'"(])\/[a-z][\w-]*:[\w-]+/gim],
@@ -128,7 +130,8 @@ const MUST_FLAG = [
   "window.top.location", "open https://app.slatebox.com/canvas/x", "visit slatebox.com", "from draw.io",
   "mail tim@example.com", "the part after `/canvas/`", "[docs](some target)", "[a](<x y>)",
   "/plugin install slatebox", "codex plugin add slatebox", "type `/slatebox:mindmap`", "run /mcp:login",
-  "server at app.slatebox.com", "the homepage field",
+  "server at app.slatebox.com", "the homepage field", "extensions[\"com.openai\"]",
+  "./skills/make-mind-map/SKILL.md", "follow SKILL.md", "download slatebox.zip",
 ];
 const MUST_PASS = [
   "call `import_mermaid` with `mermaid` and a short `name`", "`@Slatebox Group these notes`",
