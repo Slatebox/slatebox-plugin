@@ -5,7 +5,7 @@ description: Ask the Slatebox agent to do a task on a slate in the open, such as
 
 # Ask the Slatebox agent with an @Slatebox comment
 
-These steps use the tools of the Slatebox connector. If those tools are not available, do not try to work around it: tell the person, in plain words, to add the Slatebox connector from Claude's connector directory (Settings, then Connectors) and sign in with their Slatebox account, then ask again. In other apps, they add Slatebox from that app's own list of connectors.
+These steps use the tools of the Slatebox connector. If those tools are not available, do not try to work around it: tell the person, in plain words, to add the Slatebox connector in Claude (Settings, then Connectors). If it isn't listed there yet, choose "Add custom connector" and use the Slatebox server address shown on the Slatebox home page, then sign in (free). Then ask again. In other apps, they add Slatebox from that app's own list of connectors.
 
 A comment on a note that starts with `@Slatebox` asks the Slatebox agent to act on the slate. The agent works on the slate in front of everyone, acts with the rights of the person who asked, holds any removal for a person to approve, and answers in that note's comment thread. The person must be able to edit the slate.
 

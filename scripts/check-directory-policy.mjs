@@ -15,8 +15,9 @@
 // file, hook name, Claude Code option, step that starts another agent, character code,
 // address-like code or non-plain Markdown link. plugin/ holds no server config at all (.mcp.json):
 // a remote server needs its address and a local one needs a command, and the directory refuses
-// both. The plugin works with the Slatebox connector, which the person adds from Claude's
-// connector directory. JSON files are scanned value by value and key by key; manifests may not
+// both. The plugin works with the Slatebox connector, which the person adds in Claude (Settings,
+// then Connectors), or with "Add custom connector" and the address on the Slatebox home page while
+// the connector is not yet listed (0.2.8). JSON files are scanned value by value and key by key; manifests may not
 // hold settings, credentials, hooks, agents or server fields. Before scanning, the script runs its
 // patterns against known-bad and known-good samples, and runs the whole file scan against a
 // 0.2.5-shaped plugin, so a broken pattern fails loudly instead of passing everything.
@@ -158,6 +159,7 @@ if (v025Flagged.has("plugin/README.md")) selfErrors.push("self-test: 0.2.5 sampl
 const clean = [
   { rel: "plugin/.claude-plugin/plugin.json", text: JSON.stringify({ name: "slatebox", version: "0.2.6", author: { name: "Slatebox LLC" }, license: "MIT" }, null, 2) },
   { rel: "plugin/skills/x/SKILL.md", text: "If the Slatebox tools are not available, ask the person to add the Slatebox connector from Claude's connector directory (Settings, then Connectors), then try again.\n" },
+  { rel: "plugin/skills/y/SKILL.md", text: "Tell the person to add the Slatebox connector in Claude (Settings, then Connectors). If it isn't listed there yet, choose \"Add custom connector\" and use the Slatebox server address shown on the Slatebox home page, then sign in (free).\n" },
 ];
 for (const e of scanFiles(clean)) selfErrors.push(`self-test: clean sample wrongly flagged: ${e}`);
 if (selfErrors.length) { for (const e of selfErrors) console.error(`error: ${e}`); process.exit(1); }

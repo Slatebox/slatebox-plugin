@@ -8,6 +8,22 @@ All notable changes to the Slatebox plugin are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.2.8] - 2026-12-14
+
+### Changed
+- Every skill, command, `plugin/README.md` and both manifests' `description` now give setup steps
+  that work today. The Slatebox connector is still in review in Claude's connector directory, so
+  "add it from the connector directory" was a dead end. The wording is now: add the Slatebox
+  connector in Claude (Settings, then Connectors); if it isn't listed there yet, choose "Add custom
+  connector" and use the Slatebox server address shown on the Slatebox home page, then sign in
+  (free). The address itself stays off `plugin/` (directory policy); the slatebox.com homepage shows
+  it with the same steps.
+- The manifests' `description` (the directory's short description) leads with the product
+  sentence: a free, open-source team canvas where Claude draws mind maps, flowcharts, plans, boards
+  and presentations your team edits live.
+- `scripts/check-directory-policy.mjs` checks the new setup wording as a clean sample. Its rules are
+  unchanged ("homepage" as one word still reads as the link field, so the wording says "home page").
+
 ## [0.2.7] - 2026-12-13
 
 ### Removed

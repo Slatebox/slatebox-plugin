@@ -5,7 +5,7 @@ description: Turn a list of steps, a process description or existing Mermaid flo
 
 # Turn steps or Mermaid into an editable flowchart
 
-These steps use the tools of the Slatebox connector. If those tools are not available, do not try to work around it: tell the person, in plain words, to add the Slatebox connector from Claude's connector directory (Settings, then Connectors) and sign in with their Slatebox account, then ask again. In other apps, they add Slatebox from that app's own list of connectors.
+These steps use the tools of the Slatebox connector. If those tools are not available, do not try to work around it: tell the person, in plain words, to add the Slatebox connector in Claude (Settings, then Connectors). If it isn't listed there yet, choose "Add custom connector" and use the Slatebox server address shown on the Slatebox home page, then sign in (free). Then ask again. In other apps, they add Slatebox from that app's own list of connectors.
 
 Slatebox draws flowcharts as real notes and lines that people can move, restyle and reconnect.
 
