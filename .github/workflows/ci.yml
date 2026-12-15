@@ -46,6 +46,8 @@ jobs:
       # --final also needs the demo video and demo slate, which only maintainers fill in.
       - name: Build and check the OpenAI package
         run: npm run build:openai
+      - name: OpenAI copy never inherits Claude-only or pricing text
+        run: npm test
 
   secrets:
     name: Secret scan (gitleaks)

@@ -1,6 +1,6 @@
 {
   "name": "slatebox-plugin",
-  "version": "0.2.8",
+  "version": "0.2.9",
   "private": true,
   "description": "Build and check scripts for the Slatebox plugin (Claude and OpenAI).",
   "license": "MIT",
@@ -11,7 +11,8 @@
     "build:openai:final": "node scripts/build-openai.mjs --final",
     "build:codex": "node scripts/build-openai.mjs --write-codex",
     "validate:claude": "claude plugin validate . --strict",
-    "check:policy": "node scripts/check-directory-policy.mjs"
+    "check:policy": "node scripts/check-directory-policy.mjs",
+    "test": "node --test scripts/test-openai-copy.test.mjs"
   },
   "devDependencies": {
     "ajv": "8.20.0"

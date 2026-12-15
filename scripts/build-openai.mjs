@@ -14,6 +14,7 @@
 //   assets/       copied unchanged from openai/assets (kept outside plugin/: the Claude directory
 //                 refuses images and fonts in plugin/)
 // Claude-only parts (commands/, .claude-plugin/) are left out.
+// Since 0.2.9 the description comes from openai/listing.json, not the Claude manifest.
 // Since 0.2.6 plugin/ holds no web address at all (the Claude directory refused 0.2.5 for homepage in
 // both manifests and for plugin/.mcp.json), so the ZIP's homepage, repository and MCP server address
 // are added here at build time from this script and openai/listing.json.
@@ -46,7 +47,10 @@ const plugin = {
   $schema: PLUGIN_SCHEMA,
   name: claude.name,
   version: claude.version,
-  description: claude.description,
+  // OpenAI's own description (openai/listing.json), never the Claude manifest's: that one carries
+  // Claude setup steps ("in Claude", Settings, then Connectors) and pricing words OpenAI's listing
+  // rules refuse (0.2.8 CI failure on "Free").
+  description: listing.description,
   author: claude.author,
   homepage: listing.interface.websiteURL,
   repository: REPOSITORY,
@@ -86,6 +90,11 @@ const https = (v) => typeof v === "string" && /^https:\/\/[^\s@]+$/.test(v) && v
 
 if (!/^(?!.*(?:--|\.\.))[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?$/.test(plugin.name) || plugin.name.length > 64) fail("name: lowercase letters, digits, . and - only, <=64");
 if (!/^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/.test(plugin.version ?? "")) fail("version must be semver");
+if (!plugin.description || !oneLine(plugin.description)) fail("openai/listing.json description is required (one line)");
+// Claude-only setup text must never reach the OpenAI/Codex package.
+const CLAUDE_ONLY = /\bin Claude\b|\bClaude's connector\b|\bClaude draws\b|\bConnectors\b|\bAdd custom connector\b/i;
+const claudeHit = plugin.description?.match(CLAUDE_ONLY);
+if (claudeHit) fail(`description contains Claude-only text "${claudeHit[0]}" (the OpenAI/Codex package takes OpenAI setup copy from openai/listing.json)`);
 if (len(plugin.description) > 1024) fail(`description is ${len(plugin.description)} chars (keep <=1024)`);
 if (len(plugin.author?.name) === 0 || len(plugin.author?.name) > 120) fail("author.name required, <=120");
 if (!I.displayName || len(I.displayName) > 30 || !oneLine(I.displayName)) fail("displayName required, one line, <=30");

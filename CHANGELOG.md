@@ -8,6 +8,23 @@ All notable changes to the Slatebox plugin are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.2.9] - 2026-12-14
+
+### Fixed
+- The OpenAI (ChatGPT and Codex) package no longer copies the Claude manifest's `description`. The
+  0.2.8 description starts with "Free" and gives Claude setup steps ("in Claude", Settings, then
+  Connectors), so `build:openai` failed OpenAI's listing copy rule on pricing words and the Codex
+  manifest showed Claude-only steps. The ZIP's `plugin.json` and `plugin/.codex-plugin/plugin.json`
+  now take `description` from `openai/listing.json`: an open-source team canvas where your agent
+  draws mind maps, flowcharts, plans, boards and presentations your team edits live, and connecting
+  signs you in with your Slatebox account. The Claude manifest's description is unchanged.
+
+### Added
+- `build:openai` fails when the OpenAI description holds Claude-only setup text.
+- `npm test` (`scripts/test-openai-copy.test.mjs`, also run in CI): runs the OpenAI build and checks
+  that the ZIP and Codex manifests take their description from `openai/listing.json` and hold no
+  Claude-only text ("in Claude", "Claude's connector", Connectors) and no pricing words.
+
 ## [0.2.8] - 2026-12-14
 
 ### Changed
