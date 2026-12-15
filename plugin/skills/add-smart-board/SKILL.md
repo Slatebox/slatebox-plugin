@@ -5,7 +5,7 @@ description: Add a smart board, such as a retro, team board, sales pipeline, hir
 
 # Add a smart board
 
-These steps use the tools of the Slatebox connector. If those tools are not available, do not try to work around it: tell the person, in plain words, to add the Slatebox connector in Claude (Settings, then Connectors). If it isn't listed there yet, choose "Add custom connector" and use the Slatebox server address shown on the Slatebox home page, then sign in (free). Then ask again. In other apps, they add Slatebox from that app's own list of connectors.
+These steps use the tools of the Slatebox connector. If those tools are not available, do not try to work around it: tell the person, in plain words, to add the Slatebox connector from Claude's connector directory (Settings, then Connectors) and sign in with their Slatebox account, then ask again. In other apps, they add Slatebox from that app's own list of connectors.
 
 A smart board is a board on a slate with lanes, cards and rules (for example "a candidate cannot skip the interview lane"). Slatebox keeps the rules when people drag cards. A slate holds up to 8 boards side by side.
 

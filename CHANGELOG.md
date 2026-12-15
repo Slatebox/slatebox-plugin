@@ -8,6 +8,18 @@ All notable changes to the Slatebox plugin are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.2.10] - 2026-12-15
+
+### Fixed
+- The Claude plugin directory refused 0.2.9 (a9d86f3) with "Plugin text adds a server the plugin
+  does not declare": since 0.2.8 the setup steps told people to choose "Add custom connector" and use
+  the server address on the Slatebox home page. The manifest description, README, commands and
+  skills are back to the 0.2.7 setup steps, which passed: add the Slatebox connector from Claude's
+  connector directory (Settings, then Connectors) and sign in. The OpenAI package keeps its own
+  description from 0.2.9.
+- `check:policy` now flags text that adds a server or custom connector by hand, and its self-test
+  checks that the 0.2.9 wording is flagged.
+
 ## [0.2.9] - 2026-12-14
 
 ### Fixed

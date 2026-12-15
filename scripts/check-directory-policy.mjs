@@ -16,8 +16,10 @@
 // address-like code or non-plain Markdown link. plugin/ holds no server config at all (.mcp.json):
 // a remote server needs its address and a local one needs a command, and the directory refuses
 // both. The plugin works with the Slatebox connector, which the person adds in Claude (Settings,
-// then Connectors), or with "Add custom connector" and the address on the Slatebox home page while
-// the connector is not yet listed (0.2.8). JSON files are scanned value by value and key by key; manifests may not
+// then Connectors). 0.2.9 (a9d86f3) was refused on 2026-12-14 for "Plugin text adds a server the
+// plugin does not declare": it told people to choose "Add custom connector" with the address on the
+// Slatebox home page. Plugin text may point only to the Slatebox connector in the Claude directory,
+// never to adding a server or custom connector by hand. JSON files are scanned value by value and key by key; manifests may not
 // hold settings, credentials, hooks, agents or server fields. Before scanning, the script runs its
 // patterns against known-bad and known-good samples, and runs the whole file scan against a
 // 0.2.5-shaped plugin, so a broken pattern fails loudly instead of passing everything.
@@ -56,6 +58,7 @@ const RULES = [
   ["command-line option", /(?:^|[\s`'"(])--[a-zA-Z][\w-]+/gm],
   ["starts another agent", /\b(?:claude|codex|gemini)\s+(?:-p|--print|exec|run)\b|\bsub-?agents?\b|\bTask tool\b|\b(?:spawn|launch|start) (?:another|a new|a second) agent\b/gi],
   ["character code", /&#x?[0-9a-f]+;|&(?:amp|lt|gt|quot|apos|nbsp|#39);/gi],
+  ["adds a server the plugin does not declare", /\bcustom connector\b|\bserver address\b|\badd (?:an? |the |your )?(?:MCP |remote |local )?server\b|\bconnector'?s? (?:url|address)\b/gi],
   ["address-like code", /\b(?:window|document|globalThis|self|parent|top)\.(?:top|location|parent|open|cookie|domain|href|opener|frames)\b|\blocation\.href\b/g],
 ];
 
@@ -133,6 +136,7 @@ const MUST_FLAG = [
   "/plugin install slatebox", "codex plugin add slatebox", "type `/slatebox:mindmap`", "run /mcp:login",
   "server at app.slatebox.com", "the homepage field", "extensions[\"com.openai\"]",
   "./skills/make-mind-map/SKILL.md", "follow SKILL.md", "download slatebox.zip",
+  "choose \"Add custom connector\"", "use the Slatebox server address shown on the home page", "add an MCP server",
 ];
 const MUST_PASS = [
   "call `import_mermaid` with `mermaid` and a short `name`", "`@Slatebox Group these notes`",
@@ -159,8 +163,10 @@ if (v025Flagged.has("plugin/README.md")) selfErrors.push("self-test: 0.2.5 sampl
 const clean = [
   { rel: "plugin/.claude-plugin/plugin.json", text: JSON.stringify({ name: "slatebox", version: "0.2.6", author: { name: "Slatebox LLC" }, license: "MIT" }, null, 2) },
   { rel: "plugin/skills/x/SKILL.md", text: "If the Slatebox tools are not available, ask the person to add the Slatebox connector from Claude's connector directory (Settings, then Connectors), then try again.\n" },
-  { rel: "plugin/skills/y/SKILL.md", text: "Tell the person to add the Slatebox connector in Claude (Settings, then Connectors). If it isn't listed there yet, choose \"Add custom connector\" and use the Slatebox server address shown on the Slatebox home page, then sign in (free).\n" },
 ];
+// The 0.2.9 refusal: setup text that adds a custom connector by hand must be flagged.
+const v029 = scanFiles([{ rel: "plugin/skills/y/SKILL.md", text: "Tell the person to add the Slatebox connector in Claude (Settings, then Connectors). If it isn't listed there yet, choose \"Add custom connector\" and use the Slatebox server address shown on the Slatebox home page, then sign in (free).\n" }]);
+if (!v029.length) selfErrors.push("self-test: 0.2.9 custom-connector sample not flagged");
 for (const e of scanFiles(clean)) selfErrors.push(`self-test: clean sample wrongly flagged: ${e}`);
 if (selfErrors.length) { for (const e of selfErrors) console.error(`error: ${e}`); process.exit(1); }
 

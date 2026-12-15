@@ -31,8 +31,8 @@ Then press **Validate**.
 |---|---|
 | name | `slatebox` |
 | displayName | Slatebox |
-| version | 0.2.8 |
-| description | Free, open-source team canvas where Claude draws mind maps, flowcharts, plans, boards and presentations your team edits live. To set it up, add the Slatebox connector in Claude (Settings, then Connectors). If it isn't listed there yet, choose "Add custom connector" and use the Slatebox server address shown on the Slatebox home page, then sign in (free). |
+| version | 0.2.10 |
+| description | Open-source team canvas for people and agents. Draw mind maps, flowcharts, Gantt project plans, boards and presentations as real notes and lines on a slate your team edits live, then read slates back, comment on them and ask the Slatebox agent to help. |
 | author | Slatebox LLC |
 | license | MIT |
 | Components | 7 skills, 3 commands. No MCP server in the plugin: the skills use the Slatebox connector (submitted separately, in review) |
@@ -51,7 +51,7 @@ server config. Enter the listing links in the portal instead, if it asks for the
 
 To change any of these, edit the repo, raise `version`, push and press **Validate** again.
 
-**Linking to the connector**: since 0.2.6 the plugin brings no server of its own; its skills use the "slatebox" connector (`https://app.slatebox.com/mcp/apps`), submitted separately. When a skill finds no Slatebox tools, it tells the person to add the Slatebox connector in Claude (Settings, then Connectors), or, while it isn't listed, to choose "Add custom connector" with the server address shown on the Slatebox home page (since 0.2.8). If the portal offers a "link to connector" field, choose the existing **slatebox** connector.
+**Linking to the connector**: since 0.2.6 the plugin brings no server of its own; its skills use the "slatebox" connector (`https://app.slatebox.com/mcp/apps`), submitted separately. When a skill finds no Slatebox tools, it tells the person to add the Slatebox connector in Claude (Settings, then Connectors) and sign in. Never tell people to add a custom connector or a server address by hand: 0.2.9 was refused for "Plugin text adds a server the plugin does not declare", and `check:policy` now blocks that wording. If the portal offers a "link to connector" field, choose the existing **slatebox** connector.
 
 ### Data handling
 | Question | Answer |
@@ -93,7 +93,7 @@ Portal: https://platform.openai.com → **Plugins** → **Upload new or existing
 | Field | Value |
 |---|---|
 | name | `slatebox` |
-| version | 0.2.8 |
+| version | 0.2.10 |
 | homepage | https://slatebox.com (added at build time from `interface.websiteURL`) |
 | displayName (≤30) | Slatebox |
 | shortDescription (≤30) | Open-source team canvas |
