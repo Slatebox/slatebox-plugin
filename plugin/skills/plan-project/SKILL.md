@@ -43,22 +43,7 @@ Slatebox has smart plan boards: a board on a slate whose tasks sit on real dates
 Use this only when no plan board fits, or when the person asked for a Gantt chart or Mermaid.
 
 1. Draft 2 to 6 sections (phases), 2 to 6 tasks in each. Give every task a length, and use `after <id>` where one task must wait for another.
-2. Write it as Mermaid `gantt`:
-
-   ```mermaid
-   gantt
-     title Hiring plan: two engineers
-     dateFormat YYYY-MM-DD
-     section Prepare
-       Write job description :a1, 2026-12-07, 3d
-       Post the role         :a2, after a1, 2d
-     section Interview
-       Screen candidates     :b1, after a2, 7d
-       Onsite interviews     :b2, after b1, 7d
-     section Close
-       Make offers           :c1, after b2, 3d
-       Onboarding prep       :c2, after c1, 5d
-   ```
+2. Write it as Mermaid `gantt`, one item per line: first `gantt`, then a title line such as `title Hiring plan: two engineers`, then `dateFormat YYYY-MM-DD`. Then each phase starts with a line such as `section Prepare`, followed by one line per task, such as `Write job description :a1, 2026-12-07, 3d` for the first task and `Post the role :a2, after a1, 2d` for a task that waits on it. A hiring plan might have the sections Prepare, Interview and Close.
 
    - Every task needs an id (`a1`) so others can depend on it.
    - Use `d` for days and `w` for weeks.

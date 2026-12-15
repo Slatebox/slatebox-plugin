@@ -17,13 +17,7 @@ Slatebox draws flowcharts as real notes and lines that people can move, restyle 
 
 ## Writing the Mermaid
 
-```mermaid
-flowchart TD
-  A[Request submitted] --> B{Manager approves?}
-  B -- Yes --> C[Finance review]
-  B -- No --> D[Request returned]
-  C --> E[Paid]
-```
+Start with `flowchart TD`, then put one link per line. For example, an approval flow is five lines: `flowchart TD`, then `A[Request submitted] --> B{Manager approves?}`, then `B -- Yes --> C[Finance review]`, then `B -- No --> D[Request returned]`, then `C --> E[Paid]`.
 
 - Use `TD` (top to bottom) for most processes and `LR` (left to right) for timelines or pipelines.
 - Use `[text]` for steps and `{text}` for decisions. Label decision branches (`-- Yes -->`).

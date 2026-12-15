@@ -8,6 +8,15 @@ All notable changes to the Slatebox plugin are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.2.11] - 2026-12-15
+
+### Changed
+- No code blocks anywhere in plugin/. The directory refused 0.2.10 (c99d124) with "Text changed in
+  a plugin with commands": it refuses any text change to a plugin whose files hold code blocks. The
+  Mermaid examples in make-flowchart, make-mind-map and plan-project are now written as plain steps
+  with short inline examples, which give the same syntax.
+- `check:policy` now refuses fenced and indented code blocks under plugin/.
+
 ## [0.2.10] - 2026-12-15
 
 ### Fixed

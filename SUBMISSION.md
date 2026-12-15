@@ -31,7 +31,7 @@ Then press **Validate**.
 |---|---|
 | name | `slatebox` |
 | displayName | Slatebox |
-| version | 0.2.10 |
+| version | 0.2.11 |
 | description | Open-source team canvas for people and agents. Draw mind maps, flowcharts, Gantt project plans, boards and presentations as real notes and lines on a slate your team edits live, then read slates back, comment on them and ask the Slatebox agent to help. |
 | author | Slatebox LLC |
 | license | MIT |
@@ -93,7 +93,7 @@ Portal: https://platform.openai.com → **Plugins** → **Upload new or existing
 | Field | Value |
 |---|---|
 | name | `slatebox` |
-| version | 0.2.10 |
+| version | 0.2.11 |
 | homepage | https://slatebox.com (added at build time from `interface.websiteURL`) |
 | displayName (≤30) | Slatebox |
 | shortDescription (≤30) | Open-source team canvas |

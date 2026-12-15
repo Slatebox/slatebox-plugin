@@ -70,6 +70,9 @@ const MD_RULES = [
   ["non-plain Markdown link", /^\s{0,3}\[[^\]]+\]:\s*\S+/gm],
   ["non-plain Markdown link", /<[a-z][a-z0-9+.-]*:[^>\s]+>/gi],
   ["image", /!\[[^\]]*\]\([^)]*\)/g],
+  // 0.2.10 (c99d124) was refused with "Text changed in a plugin with commands": the directory refuses
+  // any text change to a plugin whose files hold code blocks, so plugin/ holds none.
+  ["code block", /^[ \t]*(?:```|~~~)/gm],
 ];
 
 function lineOf(text, index) { return text.slice(0, index).split("\n").length; }
@@ -136,7 +139,7 @@ const MUST_FLAG = [
   "/plugin install slatebox", "codex plugin add slatebox", "type `/slatebox:mindmap`", "run /mcp:login",
   "server at app.slatebox.com", "the homepage field", "extensions[\"com.openai\"]",
   "./skills/make-mind-map/SKILL.md", "follow SKILL.md", "download slatebox.zip",
-  "choose \"Add custom connector\"", "use the Slatebox server address shown on the home page", "add an MCP server",
+  "choose \"Add custom connector\"", "```mermaid\nflowchart TD\n```", "   ~~~\n   gantt\n   ~~~", "use the Slatebox server address shown on the home page", "add an MCP server",
 ];
 const MUST_PASS = [
   "call `import_mermaid` with `mermaid` and a short `name`", "`@Slatebox Group these notes`",
