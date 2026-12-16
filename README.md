@@ -44,7 +44,7 @@ You need a Slatebox account. Sign up at [app.slatebox.com](https://app.slatebox.
 
 The skills need the Slatebox tools, so add the connector first.
 
-- **Claude.ai, Desktop and Cowork**: open **Settings**, then **Connectors**, find **Slatebox** in the connector directory and connect it, then sign in with your Slatebox account. The connector is submitted to the Claude Connectors Directory (in review); until it is listed, choose **Add custom connector** and enter `https://app.slatebox.com/mcp/apps`.
+- **Claude.ai, Desktop and Cowork**: open **Settings**, then **Connectors**, find **Slatebox** in [Claude's connector directory](https://claude.ai/directory?q=slatebox) and connect it, then sign in with your Slatebox account. For another app, or your own Slatebox, add `https://app.slatebox.com/mcp/apps` (or `/mcp/apps` on your own address) as a custom connector instead.
 - **Claude Code**: if you sign in to Claude Code with your Claude.ai account, the connector you added on Claude.ai is already there. Otherwise add it by hand:
 
   ```bash
@@ -57,7 +57,7 @@ The skills need the Slatebox tools, so add the connector first.
 
 #### Claude (Claude.ai, Desktop, Cowork)
 
-- **From the directory**: open Claude's plugin directory, search for **Slatebox** and add it. *(In review.)*
+- **From the directory**: open the [Slatebox plugin](https://claude.ai/customize/plugins/id/60024c4a-0427-4e68-850c-b95535c21a3e%40anthropic-plugin-directory?via=directory) in Claude's plugin directory, or search for **Slatebox** there, and add it.
 
 #### Claude Code
 
