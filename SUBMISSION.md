@@ -15,7 +15,7 @@ Before you start:
 - [ ] Your claude.ai account is connected to GitHub with push access to `Slatebox/slatebox-plugin`.
 - [ ] `npm run check:policy` passes: no web address, link, domain, email, command or package manager name anywhere in `plugin/`, and no server config (the directory refused 0.2.5 for `homepage` and `.mcp.json`).
 - [ ] `claude plugin validate ./plugin --strict` and `claude plugin validate ./plugin --profile directory` pass (the portal runs more checks). Both pass for 0.2.7 with two notes that do not change the verdict: advice to put an install line in `plugin/README.md`, and a missing-icon warning. Both conflict with the directory's text and file policy (install lines were refused in 0.2.4, images in 0.2.3, the icon link in 0.2.4), so they stay out; the install lines live in the repository's `README.md`.
-- [ ] The "slatebox" MCP connector submission exists (done; in review).
+- [x] The "slatebox" MCP connector is published in Claude's connector directory (2026-12-16).
 
 ### Source
 | Field | Value |
@@ -35,7 +35,7 @@ Then press **Validate**.
 | description | Open-source team canvas for people and agents. Draw mind maps, flowcharts, Gantt project plans, boards and presentations as real notes and lines on a slate your team edits live, then read slates back, comment on them and ask the Slatebox agent to help. |
 | author | Slatebox LLC |
 | license | MIT |
-| Components | 7 skills, 3 commands. No MCP server in the plugin: the skills use the Slatebox connector (submitted separately, in review) |
+| Components | 7 skills, 3 commands. No MCP server in the plugin: the skills use the Slatebox connector (published separately in Claude's connector directory, 2026-12-16) |
 
 Since 0.2.6 the manifests hold no web address at all, not even `homepage`, and the plugin has no
 server config. Enter the listing links in the portal instead, if it asks for them:
@@ -51,7 +51,7 @@ server config. Enter the listing links in the portal instead, if it asks for the
 
 To change any of these, edit the repo, raise `version`, push and press **Validate** again.
 
-**Linking to the connector**: since 0.2.6 the plugin brings no server of its own; its skills use the "slatebox" connector (`https://app.slatebox.com/mcp/apps`), submitted separately. When a skill finds no Slatebox tools, it tells the person to add the Slatebox connector in Claude (Settings, then Connectors) and sign in. Never tell people to add a custom connector or a server address by hand: 0.2.9 was refused for "Plugin text adds a server the plugin does not declare", and `check:policy` now blocks that wording. If the portal offers a "link to connector" field, choose the existing **slatebox** connector.
+**Linking to the connector**: since 0.2.6 the plugin brings no server of its own; its skills use the "slatebox" connector (`https://app.slatebox.com/mcp/apps`), published separately in Claude's connector directory (2026-12-16). When a skill finds no Slatebox tools, it tells the person to add the Slatebox connector in Claude (Settings, then Connectors) and sign in. Never tell people to add a custom connector or a server address by hand: 0.2.9 was refused for "Plugin text adds a server the plugin does not declare", and `check:policy` now blocks that wording. If the portal offers a "link to connector" field, choose the existing **slatebox** connector.
 
 ### Data handling
 | Question | Answer |
