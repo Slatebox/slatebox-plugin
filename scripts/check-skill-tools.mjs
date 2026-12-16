@@ -26,8 +26,13 @@ export const DIRECTORY_TOOLS = [
   "create_slate_invite", "revoke_slate_invite",
   "create_presentation", "get_presentation", "style_presentation",
   "list_components", "get_component", "search_icons", "list_shapes", "apply_shape",
+  // public courses (app 2026-12-04 on): a course built by conversation
+  "start_course_build", "add_course_resource", "talk_course_build", "answer_course_interview", "get_course_build",
+  "improve_course_build", "revise_course_section", "keep_course_section", "discard_course_section",
+  "change_course_component", "check_course_build", "make_course_preview", "show_course", "publish_public_course",
+  "list_my_courses", "set_course_visibility", "unpublish_course",
 ];
-export const DIRECTORY_PROMPTS = ["mind_map", "flowchart", "project_plan", "presentation", "brainstorm"];
+export const DIRECTORY_PROMPTS = ["mind_map", "flowchart", "project_plan", "presentation", "brainstorm", "build_course"];
 
 // Words skills put in backticks that are not tools: what goes inside a tool's arguments or comes
 // back in its answer.

@@ -1,6 +1,6 @@
 # Submitting the Slatebox plugin
 
-Both submissions are owner steps. Status (2026-12-13): the Claude directory refused 0.2.5 for the web addresses left in both manifests (`homepage`) and in `plugin/.mcp.json`. 0.2.6 removed all of them, and 0.2.7 also drops the Codex onboarding entry (a reverse-domain key and a file path); the directory picks up new commits on `main` about every 6 hours. The ChatGPT plugin is a draft, not yet submitted. Field values below are exact; copy them as written.
+Both submissions are owner steps. Status (2026-12-16): in Claude's directory the plugin (0.2.11) and the Slatebox connector are both published. The ChatGPT/Codex plugin (0.2.3) was submitted 2026-12-01 and is in review (estimated 2026-12-18). Earlier: the Claude directory refused 0.2.5 for the web addresses left in both manifests (`homepage`) and in `plugin/.mcp.json`; 0.2.6 removed all of them, and 0.2.7 also drops the Codex onboarding entry (a reverse-domain key and a file path); the directory picks up new commits on `main` about every 6 hours. Field values below are exact; copy them as written.
 
 Formats checked 2026-11-23 against claude.com/docs/plugins/submit, code.claude.com/docs/en/plugins-reference, developers.openai.com/apps-sdk/deploy/submission, developers.openai.com/plugins/build/plugins and developers.openai.com/plugins/deploy/submission-errors.
 
@@ -86,7 +86,7 @@ Portal: https://platform.openai.com → **Plugins** → **Upload new or existing
 3. **Create the demo account**: a dedicated Slatebox account (not a real person's), password sign-in, no 2FA, no magic link or email code. It needs the sample slates "Q1 launch ideas" (mind map) and "Expense approval" (flowchart). Test cases 4 and 5 find them by name; test case 3 makes its own slate. Enter the account's email and password only in the portal's **Review details** form, never in the repo or ZIP.
 4. **Domain challenge**: once the draft exists the portal gives a token. Serve it as `text/plain`, the exact token and nothing else, at `https://app.slatebox.com/.well-known/openai-apps-challenge` (or on `slatebox.com` as the parent domain). Today that path returns the app's HTML, so this needs a small app change or a static file on slatebox.com, shipped through the normal ship path.
 5. **Tool annotation justifications**: every tool already sends explicit `readOnlyHint`, `destructiveHint` and `openWorldHint` booleans. The portal may ask for a one-line justification per annotation (the submission-errors page says required; the guidelines say no longer required). Have one line ready for each destructive tool, naming what is irreversible and the confirmation step (`confirmation_required`) that guards it.
-6. **No generic executor (resolved in 0.2.0)**: the plugin points at `https://app.slatebox.com/mcp/apps`, the directory profile: 26 single-purpose slate tools, no script runner and no discovery tool (guideline 6.2(b)), OAuth scopes limited to `slates:read`, `slates:write`, `slates:share` and `slates:delete`.
+6. **No generic executor (resolved in 0.2.0)**: the plugin points at `https://app.slatebox.com/mcp/apps`, the directory profile: 43 single-purpose tools (26 slate tools, 17 course tools), no script runner and no discovery tool (guideline 6.2(b)), OAuth scopes limited to `slates:read`, `slates:write`, `slates:share` and `slates:delete`.
 7. Run `npm run build:openai:final`. It fails until step 2 is done.
 
 ### Package (in the ZIP; from `openai/listing.json` and `plugin/.claude-plugin/plugin.json`)
@@ -119,7 +119,7 @@ Copy rules the build enforces: no prices, trials or promotions, and no "free" at
 ### MCP server (`mcp.json` in the ZIP, and the portal's "With MCP" step)
 | Field | Value |
 |---|---|
-| Server | one: `slatebox`, `streamable-http`, `https://app.slatebox.com/mcp/apps` (the directory profile: 26 single-purpose slate tools), from `mcpServer` in `openai/listing.json` |
+| Server | one: `slatebox`, `streamable-http`, `https://app.slatebox.com/mcp/apps` (the directory profile: 43 single-purpose tools, 26 for slates and 17 for courses), from `mcpServer` in `openai/listing.json` |
 | Auth | OAuth, client mode `dcr` (dynamic client registration, found from the server's OAuth metadata) |
 | Scopes | `slates:read`, `slates:write`, `slates:share`, `slates:delete` |
 | Client secret / headers | none |

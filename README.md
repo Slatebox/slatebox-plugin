@@ -32,7 +32,7 @@ Each skill ends with the slate link; in hosts that show apps, the drawing skills
 - `/slatebox:flowchart <steps, a process or Mermaid>`
 - `/slatebox:plan <goal, length or deadline>`
 
-**Slatebox connector (MCP server)**: `slatebox`, remote HTTP, `https://app.slatebox.com/mcp/apps`. Not part of `plugin/`; add it as shown under Install. Its 26 tools are listed in [`scripts/check-skill-tools.mjs`](scripts/check-skill-tools.mjs), which checks that every skill names only those tools.
+**Slatebox connector (MCP server)**: `slatebox`, remote HTTP, `https://app.slatebox.com/mcp/apps`. Not part of `plugin/`; add it as shown under Install. Its 43 tools (26 slate tools and 17 course tools) are listed in [`scripts/check-skill-tools.mjs`](scripts/check-skill-tools.mjs), which checks that every skill names only those tools.
 
 Developers who also want the scripting, agent-task and settings tools can add the full developer server, `https://app.slatebox.com/mcp`, as a custom connector instead (see the [docs](https://docs.slatebox.com/developers/slateboxapi/mcp/)). The skills work with either.
 
